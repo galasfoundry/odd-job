@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd Job - for odd jobs. Robin, Bath area</title>
+<meta name="description" content="For odd jobs. No tools, no van, just labour. Minimum wage (plus tips).">
+<meta name="theme-color" content="#FFD400">
+
+<!-- ================================================================
+     SETTINGS - the only bit you need to edit. Leave "" for "not yet".
+     ================================================================ -->
+<script>
+  // TODO: Robin to supply - his Lightning address (looks like an email address,
+  // e.g. "robin@walletofsatoshi.com" - from Wallet of Satoshi, Strike or Alby).
+  // After setting it, run:  .venv/bin/python make_tip_qr.py  (makes the little QR).
+  var TIP_LIGHTNING_ADDRESS = "";
+
+  // TODO: Robin to supply - his card tip page (e.g. a Ko-fi link). Must start https://
+  var TIP_CARD_URL = "https://ko-fi.com/robyn6020";
+
+  // TODO: Robin to supply - contact details he is happy to show PUBLICLY.
+  // Phone like "+44..." , email like "name@example.com". Leave "" until then.
+  var CONTACT_PHONE = "07337493428";
+  var CONTACT_EMAIL = "";
+
+  // TODO: Robin to supply - a photo of himself. Put the file in assets/ and
+  // set e.g. "assets/robin.jpg". Leave "" to show the cartoon placeholder.
+  var MUGSHOT_PHOTO = "assets/mugshot.jpg";
+
+  // Area line shown on the page. TODO: Robin to confirm he is happy to say this publicly.
+  var AREA = "Bath and thereabouts";
+</script>
+<!-- ================================================================ -->
+
+<style>
+  @font-face{font-family:"BC";src:url("assets/fonts/BarlowCondensed-Black.woff2") format("woff2");font-display:swap}
+  @font-face{font-family:"B";src:url("assets/fonts/Barlow-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"B";src:url("assets/fonts/Barlow-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+  :root{--y:#FFD400;--k:#111;--w:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font:400 1.125rem/1.45 B,system-ui,sans-serif;background:var(--k);color:var(--w)}
+  a{color:inherit}
+  .wrap{max-width:34rem;margin:0 auto;padding:0 1.1rem}
+  .stripe{height:.8rem;background:repeating-linear-gradient(45deg,var(--y) 0 .8rem,var(--k) .8rem 1.6rem)}
+  header{background:var(--y);color:var(--k);padding:1.2rem 0 1.6rem}
+  .mug{width:min(15rem,70%);aspect-ratio:5/6;margin:0 auto 1rem;border:.3rem solid var(--k);background:#d9d4c7;position:relative;overflow:hidden}
+  .mug img{width:100%;height:100%;object-fit:cover;display:block}
+  .mug .tag{position:absolute;left:0;right:0;top:0;background:var(--y);color:var(--k);font-weight:700;font-size:.78rem;text-align:center;padding:.25rem}
+  h1{font:900 clamp(3rem,14.5vw,5rem)/.9 BC,Impact,sans-serif;text-transform:uppercase;text-align:center}
+  .area{text-align:center;font-weight:700;margin-top:.5rem}
+  section{padding:1.8rem 0}
+  h2{font:900 2rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y);margin-bottom:.9rem}
+  ul.jobs{list-style:none;display:grid;gap:.5rem}
+  ul.jobs li{background:#1f1f1f;border-left:.4rem solid var(--y);padding:.6rem .8rem;font-weight:700}
+  .strap{background:var(--y);color:var(--k);padding:1.6rem 0;text-align:center}
+  .strap .wrap > p{font:900 clamp(1.9rem,8.5vw,2.6rem)/1.05 BC,Impact,sans-serif;text-transform:uppercase}
+  .strap p a{text-decoration:underline;text-decoration-thickness:.2rem;text-underline-offset:.2rem}
+  .strap small{display:block;font:400 .95rem/1.3 B,sans-serif;margin-top:.7rem;text-transform:none}
+  #tips{display:none;background:var(--w);color:var(--k);margin:1.1rem auto 0;max-width:26rem;padding:1.1rem;text-align:left;border:.3rem solid var(--k)}
+  #tips:target{display:block}
+  #tips h3{font:900 1.7rem/1 BC,Impact,sans-serif;text-transform:uppercase;margin-bottom:.7rem}
+  #tips .btn{text-decoration:none;background:var(--k);color:var(--y)}
+  #tips .btn.off{background:#ddd;color:#555}
+  #tips .opt{margin-bottom:1rem}
+  #tips .soon{font-size:.95rem;color:#444;margin:-.2rem 0 .3rem}
+  #tips code{display:block;word-break:break-all;background:#eee;padding:.5rem;font:700 1rem/1.3 monospace;user-select:all;margin:.4rem 0}
+  #tips .copy{font:700 1rem B,sans-serif;padding:.5rem .8rem;background:var(--y);border:.15rem solid var(--k);color:var(--k);cursor:pointer}
+  #tips .lnqr{display:block;width:9rem;height:9rem;margin:.6rem 0}
+  #tips .close{display:inline-block;font-weight:700}
+  .contact p{margin-bottom:.7rem}
+  .btn{display:block;text-align:center;background:var(--y);color:var(--k);font-weight:700;text-decoration:none;padding:.9rem 1rem;margin-bottom:.6rem;font-size:1.2rem}
+  .ph{border:.2rem dashed var(--y);padding:.7rem .8rem;color:var(--y);font-weight:700}
+  footer{padding:1.2rem 0 2rem;color:#aaa;font-size:.85rem;text-align:center}
+  /* ---- Request a job form ---- */
+  nav.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .6rem;margin-top:.8rem;font-weight:700;font-size:1rem}
+  nav.jump a{background:var(--k);color:var(--y);text-decoration:none;padding:.35rem .7rem}
+  #request{border-top:.4rem solid var(--y)}
+  #request .lead{margin-bottom:.8rem}
+  #request .note{background:#1f1f1f;border-left:.4rem solid var(--y);padding:.6rem .8rem;margin-bottom:1rem;font-size:1rem}
+  #request .note b{color:var(--y)}
+  #request fieldset{border:0;min-width:0}
+  #request label{display:block;font-weight:700;margin:.9rem 0 .25rem}
+  #request .hint{display:block;font-weight:400;font-size:.9rem;color:#bbb}
+  #request input,#request select,#request textarea{display:block;width:100%;font:400 1rem/1.3 B,system-ui,sans-serif;color:var(--k);background:var(--w);border:.15rem solid var(--y);border-radius:0;padding:.65rem .6rem;-webkit-appearance:none;appearance:none}
+  #request select{background-image:linear-gradient(45deg,transparent 50%,#111 50%),linear-gradient(135deg,#111 50%,transparent 50%);background-position:calc(100% - 1.2rem) 55%,calc(100% - .85rem) 55%;background-size:.35rem .35rem;background-repeat:no-repeat;padding-right:2rem}
+  #request textarea{min-height:6rem;resize:vertical}
+  #request input:focus,#request select:focus,#request textarea:focus,#request button:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
+  #request .row{display:block}
+  #request button.go{display:block;width:100%;margin-top:1.2rem;font:700 1.2rem B,sans-serif;padding:.9rem 1rem;background:var(--y);color:var(--k);border:0;cursor:pointer}
+  #request fieldset[disabled]{opacity:.45}
+  #request fieldset[disabled] button.go{background:#555;color:#ccc;cursor:not-allowed}
+  #request .soon{font:900 1.5rem/1.1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y);margin-bottom:.8rem;opacity:1}
+  #req-out{margin-top:1.2rem;border:.3rem solid var(--y);padding:1rem}
+  #req-out h3{font:900 1.5rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y);margin-bottom:.6rem}
+  #req-out pre{white-space:pre-wrap;word-wrap:break-word;background:#1f1f1f;padding:.7rem;font:400 .95rem/1.35 monospace;margin:.6rem 0 .9rem}
+  #req-out .btn{margin-bottom:.6rem}
+  #req-out p.small{font-size:.95rem;color:#ccc}
+  .err{color:#ff8a80;font-weight:700;margin-top:.8rem}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header>
+  <div class="wrap">
+    <div class="mug" id="mug">
+      <img id="mugimg" src="assets/mugshot-placeholder.svg" alt="Placeholder cartoon of a man in a bowler hat">
+      <div class="tag" id="mugtag">PLACEHOLDER - photo of Robin coming soon</div>
+    </div>
+    <h1>For odd jobs.</h1>
+    <p class="area" id="area"></p>
+    <nav class="jump" aria-label="On this page"><a href="#jobs">Jobs</a> <a href="#request">Request a job</a> <a href="#tips">Tips</a> <a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="jobs">
+    <h2>Typical odd jobs</h2>
+    <ul class="jobs">
+      <li>Moving and carrying</li>
+      <li>Garden tidying and leaf clearing</li>
+      <li>Log splitting and stacking</li>
+      <li>Clearing out sheds and garages</li>
+      <li>Painting and fence fixing</li>
+      <li>Litter and gutters</li>
+      <li>Flat-pack building</li>
+      <li>Waiting in for deliveries</li>
+      <li>Dog walking</li>
+      <li>...and most other things. Just ask.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="request">
+    <h2>Request a job</h2>
+    <p class="lead">Tell me what needs doing and when. Plain and simple.</p>
+    <p class="note"><b>This is a request, not a booking.</b> Nothing is booked until I reply and confirm. Nothing is stored on this page: your message opens in your own email or text app for you to send.</p>
+    <p class="soon" id="req-soon" hidden>Booking opens soon.</p>
+    <noscript><p class="note">The request form needs JavaScript. Please use the contact details below instead.</p></noscript>
+    <form id="req-form" action="#request" method="get" novalidate>
+      <fieldset id="req-fields">
+        <legend class="sr" style="position:absolute;left:-9999px">Request a job</legend>
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+
+        <label for="f-reach">How to reach you <span class="hint">A phone number or an email</span></label>
+        <input id="f-reach" name="reach" type="text" autocomplete="off" required>
+
+        <label for="f-job">Type of job</label>
+        <select id="f-job" name="job" required>
+          <option value="">Choose one...</option>
+          <option>Moving and carrying</option>
+          <option>Garden tidying and leaf clearing</option>
+          <option>Log splitting and stacking</option>
+          <option>Clearing out sheds and garages</option>
+          <option>Painting and fence fixing</option>
+          <option>Litter and gutters</option>
+          <option>Flat-pack building</option>
+          <option>Waiting in for deliveries</option>
+          <option>Dog walking</option>
+          <option>Something else</option>
+        </select>
+
+        <label for="f-date">Preferred date</label>
+        <input id="f-date" name="date" type="date">
+
+        <label for="f-time">Time window</label>
+        <select id="f-time" name="time">
+          <option>Flexible</option>
+          <option>Morning</option>
+          <option>Afternoon</option>
+          <option>Evening</option>
+        </select>
+
+        <label for="f-area">Area or postcode district <span class="hint">e.g. BA2. Not your full address, I'll ask for that when I reply.</span></label>
+        <input id="f-area" name="area" type="text" autocomplete="off">
+
+        <label for="f-details">Details <span class="hint">What, how big, anything I should know</span></label>
+        <textarea id="f-details" name="details"></textarea>
+
+        <p class="err" id="req-err" role="alert" hidden></p>
+        <button class="go" id="req-go" type="submit">Make my request</button>
+      </fieldset>
+    </form>
+    <div id="req-out" hidden aria-live="polite">
+      <h3>Almost done - now send it</h3>
+      <p>Your request is ready. Tap a button to send it from your own phone. It isn't sent until you press send there.</p>
+      <pre id="req-preview"></pre>
+      <a class="btn" id="req-mail" href="#request" hidden>Send by email</a>
+      <a class="btn" id="req-sms" href="#request" hidden>Send by text</a>
+      <p class="small">I'll reply to confirm, or to suggest another time.</p>
+    </div>
+  </section>
+
+  <div class="strap">
+    <div class="wrap">
+      <p>No tools, no van, just labour.<br>Minimum wage (<a id="tip" href="#tips">plus tips</a>).</p>
+      <div id="tips">
+        <h3>Tip Robin</h3>
+        <div class="opt" id="opt-ln">
+          <p class="soon" id="ln-soon">Bitcoin tipping: coming soon.</p>
+          <a class="btn off" id="ln-btn" href="#tips" aria-disabled="true">Tip in Bitcoin (Lightning)</a>
+          <div id="ln-detail" hidden>
+            <p>Send any amount to this Lightning address:</p>
+            <code id="ln-addr"></code>
+            <button class="copy" id="ln-copy" type="button">Copy address</button>
+            <img class="lnqr" id="ln-qr" src="assets/tip-lightning-qr.svg" alt="QR code for the Lightning address" hidden>
+          </div>
+        </div>
+        <div class="opt" id="opt-card">
+          <p class="soon" id="card-soon">Card tipping: coming soon.</p>
+          <a class="btn off" id="card-btn" href="#tips" aria-disabled="true">Tip by card</a>
+        </div>
+        <a class="close" href="#contact">Close</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap contact" id="contact">
+    <h2>Get in touch</h2>
+    <a class="btn" id="phone" href="#" hidden></a>
+    <a class="btn" id="email" href="#" hidden></a>
+    <div class="ph" id="contactph">PLACEHOLDER - Robin's contact details will go here.</div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>No cookies. No tracking. Just a bloke with a bowler hat and a free afternoon.</p>
+</footer>
+<div class="stripe"></div>
+
+<script>
+  // Fills the page from the settings at the top. No tracking, no network calls. Plain ES5.
+  function $(id) { return document.getElementById(id); }
+  $("area").textContent = AREA;
+  // Tip panel. The "plus tips" link opens #tips with plain CSS (:target), so it works without JS.
+  if (TIP_LIGHTNING_ADDRESS) {
+    $("ln-soon").hidden = true;
+    var lb = $("ln-btn"); lb.classList.remove("off"); lb.removeAttribute("aria-disabled");
+    lb.href = "lightning:" + TIP_LIGHTNING_ADDRESS;
+    $("ln-addr").textContent = TIP_LIGHTNING_ADDRESS;
+    $("ln-detail").hidden = false;
+    $("ln-qr").hidden = false;
+    $("ln-qr").onerror = function () { $("ln-qr").hidden = true; };
+    $("ln-copy").onclick = function () {
+      function ok() { $("ln-copy").textContent = "Copied!"; }
+      function fail() { $("ln-copy").textContent = "Press and hold the address to copy"; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(TIP_LIGHTNING_ADDRESS).then(ok, fail);
+      } else { fail(); }
+    };
+  }
+  if (TIP_CARD_URL) {
+    $("card-soon").hidden = true;
+    var cb = $("card-btn"); cb.classList.remove("off"); cb.removeAttribute("aria-disabled");
+    cb.href = TIP_CARD_URL; cb.target = "_blank"; cb.rel = "noopener";
+  }
+  if (MUGSHOT_PHOTO) {
+    $("mugimg").src = MUGSHOT_PHOTO;
+    $("mugimg").alt = "Robin";
+    $("mugtag").hidden = true;
+  }
+  var have = false;
+  if (CONTACT_PHONE) { var pa = $("phone"); pa.href = "tel:" + CONTACT_PHONE.replace(/\s+/g, ""); pa.textContent = "Call or text " + CONTACT_PHONE; pa.hidden = false; have = true; }
+  if (CONTACT_EMAIL) { var ea = $("email"); ea.href = "mailto:" + CONTACT_EMAIL; ea.textContent = "Email " + CONTACT_EMAIL; ea.hidden = false; have = true; }
+  if (have) $("contactph").hidden = true;
+</script>
+
+<script>
+  // Request-a-job form. Plain ES5. Nothing is stored or sent by this page:
+  // it only builds a prefilled email / text for the visitor to send themselves.
+  var BOOKING = (function () {
+    var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+    function clean(v) { return String(v == null ? "" : v).replace(/^\s+|\s+$/g, ""); }
+
+    function prettyDate(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+      if (!m) return clean(iso);
+      var d = new Date(+m[1], +m[2] - 1, +m[3]);
+      return DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+    }
+
+    // v: {name, reach, job, date, time, area, details}
+    function buildMessage(v, short) {
+      var lines = short
+        ? ["Odd job request:",
+           "Name: " + clean(v.name),
+           "Contact: " + clean(v.reach),
+           "Job: " + clean(v.job),
+           "Date: " + (clean(v.date) ? prettyDate(clean(v.date)) : "no preference"),
+           "Time: " + (clean(v.time) || "Flexible"),
+           "Area: " + (clean(v.area) || "not given")]
+        : ["Hi Robin,", "",
+           "I'd like to request an odd job. (This is a request, not a confirmed booking - please reply to confirm.)", "",
+           "Name: " + clean(v.name),
+           "How to reach me: " + clean(v.reach),
+           "Job: " + clean(v.job),
+           "Preferred date: " + (clean(v.date) ? prettyDate(clean(v.date)) : "no preference"),
+           "Time window: " + (clean(v.time) || "Flexible"),
+           "Area / postcode district: " + (clean(v.area) || "not given")];
+      if (clean(v.details)) {
+        if (short) lines.push("Details: " + clean(v.details));
+        else lines.push("", "Details:", clean(v.details));
+      }
+      if (!short) lines.push("", "Thanks, " + clean(v.name));
+      return lines.join("\n");
+    }
+
+    function crlf(t) { return t.replace(/\r?\n/g, "\r\n"); }
+
+    function mailtoHref(email, v) {
+      var subject = "Odd job request: " + clean(v.job) + (clean(v.date) ? " - " + prettyDate(clean(v.date)) : "");
+      return "mailto:" + clean(email) +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(crlf(buildMessage(v, false)));
+    }
+
+    function smsHref(phone, v) {
+      var num = clean(phone).replace(/[^\d+]/g, "");
+      // "?&body=" is the form that works on both Android and iPhone.
+      return "sms:" + num + "?&body=" + encodeURIComponent(buildMessage(v, true));
+    }
+
+    return { buildMessage: buildMessage, mailtoHref: mailtoHref, smsHref: smsHref, prettyDate: prettyDate };
+  })();
+
+  (function () {
+    if (typeof document === "undefined") return;
+    function el(id) { return document.getElementById(id); }
+    var email = (typeof CONTACT_EMAIL !== "undefined") ? CONTACT_EMAIL : "";
+    var phone = (typeof CONTACT_PHONE !== "undefined") ? CONTACT_PHONE : "";
+    var form = el("req-form");
+    if (!form) return;
+
+    if (!email && !phone) {
+      el("req-fields").disabled = true;
+      el("req-soon").hidden = false;
+      el("req-go").textContent = "Booking opens soon";
+      form.onsubmit = function () { return false; };
+      return;
+    }
+
+    // Earliest date = today (local time).
+    var t = new Date(), mm = t.getMonth() + 1, dd = t.getDate();
+    el("f-date").setAttribute("min", t.getFullYear() + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd);
+
+    function val(id) { return el(id).value; }
+    form.onsubmit = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var v = { name: val("f-name"), reach: val("f-reach"), job: val("f-job"), date: val("f-date"),
+                time: val("f-time"), area: val("f-area"), details: val("f-details") };
+      var err = el("req-err");
+      var missing = [];
+      if (!v.name.replace(/\s/g, "")) missing.push("your name");
+      if (!v.reach.replace(/\s/g, "")) missing.push("how to reach you");
+      if (!v.job) missing.push("the type of job");
+      if (missing.length) {
+        err.textContent = "Please add " + missing.join(", ") + ".";
+        err.hidden = false;
+        return false;
+      }
+      err.hidden = true;
+      el("req-preview").textContent = buildMessageText(v);
+      var mail = el("req-mail"), sms = el("req-sms");
+      mail.hidden = true; sms.hidden = true;
+      if (email) { mail.href = BOOKING.mailtoHref(email, v); mail.hidden = false; }
+      if (phone) { sms.href = BOOKING.smsHref(phone, v); sms.hidden = false; }
+      el("req-out").hidden = false;
+      if (el("req-out").scrollIntoView) el("req-out").scrollIntoView();
+      // Only one way set: open it straight away (buttons stay as a fallback).
+      if (email && !phone) window.location.href = mail.href;
+      else if (phone && !email) window.location.href = sms.href;
+      return false;
+    };
+    function buildMessageText(v) { return BOOKING.buildMessage(v, false); }
+  })();
+</script>
+</body>
+</html>
