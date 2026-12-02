@@ -6,6 +6,7 @@
 <title>Odd Job - for odd jobs. Robin, Bath area</title>
 <meta name="description" content="For odd jobs. No tools, no van, just labour. Minimum wage (plus tips).">
 <meta name="theme-color" content="#FFD400">
+<link rel="icon" href="data:,">
 
 <!-- ================================================================
      SETTINGS - the only bit you need to edit. Leave "" for "not yet".
@@ -73,6 +74,19 @@
   .btn{display:block;text-align:center;background:var(--y);color:var(--k);font-weight:700;text-decoration:none;padding:.9rem 1rem;margin-bottom:.6rem;font-size:1.2rem}
   .ph{border:.2rem dashed var(--y);padding:.7rem .8rem;color:var(--y);font-weight:700}
   footer{padding:1.2rem 0 2rem;color:#aaa;font-size:.85rem;text-align:center}
+  /* ---- Book a slot ---- */
+  #book{border-bottom:.4rem solid var(--y)}
+  #book .lead{margin-bottom:.9rem}
+  #book .choices{display:grid;gap:.6rem;margin-bottom:.8rem}
+  #book .choice{display:block;text-align:left;background:#1f1f1f;color:var(--w);border:.2rem solid var(--y);font:700 1.15rem/1.25 B,system-ui,sans-serif;text-decoration:none;padding:.85rem 1rem;cursor:pointer;width:100%;border-radius:0}
+  #book .choice b{display:block;font:900 1.6rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y);margin-bottom:.15rem}
+  #book .choice[aria-pressed="true"]{background:var(--y);color:var(--k)}
+  #book .choice[aria-pressed="true"] b{color:var(--k)}
+  #book .choice:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
+  #book .panel{margin-bottom:.8rem}
+  #book iframe{display:block;width:100%;height:700px;border:.2rem solid var(--y);background:var(--w)}
+  #book .newtab{display:block;font-weight:700;margin:.5rem 0 0}
+  #book .small{font-size:.85rem;color:#aaa;margin-top:.6rem}
   /* ---- Request a job form ---- */
   nav.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .6rem;margin-top:.8rem;font-weight:700;font-size:1rem}
   nav.jump a{background:var(--k);color:var(--y);text-decoration:none;padding:.35rem .7rem}
@@ -111,11 +125,22 @@
     </div>
     <h1>For odd jobs.</h1>
     <p class="area" id="area"></p>
-    <nav class="jump" aria-label="On this page"><a href="#jobs">Jobs</a> <a href="#request">Request a job</a> <a href="#tips">Tips</a> <a href="#contact">Contact</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#book">Book</a> <a href="#jobs">Jobs</a> <a href="#request">Request</a> <a href="#tips">Tips</a> <a href="#contact">Contact</a></nav>
   </div>
 </header>
 
 <main>
+  <section class="wrap" id="book">
+    <h2>Book a slot</h2>
+    <p class="lead">Pick a time and it's booked straight away. Instant booking, 8am to 10pm every day, up to a week ahead, within 3 miles of central Bath. For anything else, use the form below or text <span id="book-phone">me</span>.</p>
+    <div class="choices" id="book-choices">
+      <a class="choice" id="choice-home" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view" data-title="Book a home or garden odd job"><b>Home &amp; garden odd jobs</b>At least 3 hours' notice</a>
+      <a class="choice" id="choice-eatery" href="https://cal.com/oddjob-bath/kitchen-porter" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/kitchen-porter?embed=true&amp;layout=month_view" data-title="Book relief kitchen porter or dishwasher cover"><b>Pubs &amp; restaurants</b>Relief kitchen porter / dishwasher. At least 1 hour's notice</a>
+    </div>
+    <div class="panel" id="book-panel" hidden aria-live="polite"></div>
+    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you choose a type, and its own privacy terms apply. Nothing on this page tracks you.</p>
+  </section>
+
   <section class="wrap" id="jobs">
     <h2>Typical odd jobs</h2>
     <ul class="jobs">
@@ -133,7 +158,7 @@
   </section>
 
   <section class="wrap" id="request">
-    <h2>Request a job</h2>
+    <h2>Something else or out of hours?</h2>
     <p class="lead">Tell me what needs doing and when. Plain and simple.</p>
     <p class="note"><b>This is a request, not a booking.</b> Nothing is booked until I reply and confirm. Nothing is stored on this page: your message opens in your own email or text app for you to send.</p>
     <p class="soon" id="req-soon" hidden>Booking opens soon.</p>
@@ -205,7 +230,7 @@
             <p>Send any amount to this Lightning address:</p>
             <code id="ln-addr"></code>
             <button class="copy" id="ln-copy" type="button">Copy address</button>
-            <img class="lnqr" id="ln-qr" src="assets/tip-lightning-qr.svg" alt="QR code for the Lightning address" hidden>
+            <img class="lnqr" id="ln-qr" alt="QR code for the Lightning address" hidden>
           </div>
         </div>
         <div class="opt" id="opt-card">
@@ -234,6 +259,51 @@
   // Fills the page from the settings at the top. No tracking, no network calls. Plain ES5.
   function $(id) { return document.getElementById(id); }
   $("area").textContent = AREA;
+
+  // Book a slot. Without JS the two choices are plain links to the Cal.com pages (new tab).
+  // With JS, choosing one loads that booking page inline. Nothing is loaded until a choice is made.
+  (function () {
+    var panel = $("book-panel");
+    var ids = ["choice-home", "choice-eatery"];
+    function choose(id) {
+      var i, a, chosen = $(id);
+      for (i = 0; i < ids.length; i++) $(ids[i]).setAttribute("aria-pressed", ids[i] === id ? "true" : "false");
+      while (panel.firstChild) panel.removeChild(panel.firstChild);
+      var f = document.createElement("iframe");
+      f.setAttribute("src", chosen.getAttribute("data-embed"));
+      f.setAttribute("title", chosen.getAttribute("data-title"));
+      f.setAttribute("loading", "lazy");
+      f.setAttribute("scrolling", "yes");
+      panel.appendChild(f);
+      a = document.createElement("a");
+      a.className = "newtab";
+      a.setAttribute("href", chosen.getAttribute("href"));
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+      a.appendChild(document.createTextNode("Calendar not showing? Open it in a new tab"));
+      panel.appendChild(a);
+      panel.hidden = false;
+    }
+    for (var k = 0; k < ids.length; k++) {
+      (function (id) {
+        var c = $(id);
+        c.setAttribute("aria-pressed", "false");
+        c.setAttribute("role", "button");
+        c.onclick = function (e) {
+          if (e && e.preventDefault) e.preventDefault();
+          choose(id);
+          return false;
+        };
+      })(ids[k]);
+    }
+    if (typeof CONTACT_PHONE !== "undefined" && CONTACT_PHONE) {
+      var bp = $("book-phone");
+      var link = document.createElement("a");
+      link.setAttribute("href", "sms:" + CONTACT_PHONE.replace(/[^\d+]/g, ""));
+      link.appendChild(document.createTextNode(CONTACT_PHONE));
+      bp.parentNode.replaceChild(link, bp);
+    }
+  })();
   // Tip panel. The "plus tips" link opens #tips with plain CSS (:target), so it works without JS.
   if (TIP_LIGHTNING_ADDRESS) {
     $("ln-soon").hidden = true;
@@ -241,8 +311,9 @@
     lb.href = "lightning:" + TIP_LIGHTNING_ADDRESS;
     $("ln-addr").textContent = TIP_LIGHTNING_ADDRESS;
     $("ln-detail").hidden = false;
-    $("ln-qr").hidden = false;
     $("ln-qr").onerror = function () { $("ln-qr").hidden = true; };
+    $("ln-qr").src = "assets/tip-lightning-qr.svg";
+    $("ln-qr").hidden = false;
     $("ln-copy").onclick = function () {
       function ok() { $("ln-copy").textContent = "Copied!"; }
       function fail() { $("ln-copy").textContent = "Press and hold the address to copy"; }
