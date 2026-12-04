@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Odd Job - for odd jobs. Robin, Bath area</title>
-<meta name="description" content="For odd jobs. No tools, no van, just labour. Minimum wage (plus tips).">
+<meta name="description" content="For odd jobs and courier work. No tools, no van, just labour. Minimum wage (plus tips).">
 <meta name="theme-color" content="#FFD400">
 <link rel="icon" href="data:,">
 
@@ -136,6 +136,8 @@
     <div class="choices" id="book-choices">
       <a class="choice" id="choice-home" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view" data-title="Book a home or garden odd job"><b>Home &amp; garden odd jobs</b>At least 3 hours' notice</a>
       <a class="choice" id="choice-eatery" href="https://cal.com/oddjob-bath/kitchen-porter" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/kitchen-porter?embed=true&amp;layout=month_view" data-title="Book relief kitchen porter or dishwasher cover"><b>Pubs &amp; restaurants</b>Relief kitchen porter / dishwasher. At least 3 hours' notice</a>
+      <a class="choice" id="choice-courier" href="https://cal.com/oddjob-bath/courier" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/courier?embed=true&amp;layout=month_view" data-title="Book a courier or errand run"><b>Courier or errand run</b>Local deliveries by bike</a>
+      <a class="choice" id="choice-evening" href="https://cal.com/oddjob-bath/evening-rider" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/evening-rider?embed=true&amp;layout=month_view" data-title="Book an evening delivery rider"><b>Evening delivery rider (5–9pm or 6–10pm)</b>One local rider for the night, by bike</a>
     </div>
     <div class="panel" id="book-panel" hidden aria-live="polite"></div>
     <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you choose a type, and its own privacy terms apply. Nothing on this page tracks you.</p>
@@ -153,6 +155,8 @@
       <li>Flat-pack building</li>
       <li>Waiting in for deliveries</li>
       <li>Dog walking</li>
+      <li>Courier and errand runs, by bike: local deliveries, prescription and shopping runs, key drop-offs, parcels to the post office</li>
+      <li>Book a rider for the evening: takeaways and restaurants, one local rider for the night instead of paying platform commission. By bike, a scooter later</li>
       <li>...and most other things. Just ask.</li>
     </ul>
   </section>
@@ -260,11 +264,11 @@
   function $(id) { return document.getElementById(id); }
   $("area").textContent = AREA;
 
-  // Book a slot. Without JS the two choices are plain links to the Cal.com pages (new tab).
+  // Book a slot. Without JS the choices are plain links to the Cal.com pages (new tab).
   // With JS, choosing one loads that booking page inline. Nothing is loaded until a choice is made.
   (function () {
     var panel = $("book-panel");
-    var ids = ["choice-home", "choice-eatery"];
+    var ids = ["choice-home", "choice-eatery", "choice-courier", "choice-evening"];
     function choose(id) {
       var i, a, chosen = $(id);
       for (i = 0; i < ids.length; i++) $(ids[i]).setAttribute("aria-pressed", ids[i] === id ? "true" : "false");
