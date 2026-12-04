@@ -134,10 +134,10 @@
     <h2>Book a slot</h2>
     <p class="lead">Pick a time and it's booked straight away. Instant booking, 8am to 10pm every day, up to a week ahead, within 3 miles of central Bath. For anything else, use the form below or text <span id="book-phone">me</span>.</p>
     <div class="choices" id="book-choices">
-      <a class="choice" id="choice-home" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view" data-title="Book a home or garden odd job"><b>Home &amp; garden odd jobs</b>At least 3 hours' notice</a>
-      <a class="choice" id="choice-eatery" href="https://cal.com/oddjob-bath/kitchen-porter" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/kitchen-porter?embed=true&amp;layout=month_view" data-title="Book relief kitchen porter or dishwasher cover"><b>Pubs &amp; restaurants</b>Relief kitchen porter / dishwasher. At least 3 hours' notice</a>
-      <a class="choice" id="choice-courier" href="https://cal.com/oddjob-bath/courier" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/courier?embed=true&amp;layout=month_view" data-title="Book a courier or errand run"><b>Courier or errand run</b>Local deliveries by bike</a>
-      <a class="choice" id="choice-evening" href="https://cal.com/oddjob-bath/evening-rider" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/evening-rider?embed=true&amp;layout=month_view" data-title="Book an evening delivery rider"><b>Evening delivery rider (5–9pm or 6–10pm)</b>One local rider for the night, by bike</a>
+      <a class="choice" id="choice-home" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a home or garden odd job"><b>Home &amp; garden odd jobs</b>At least 3 hours' notice</a>
+      <a class="choice" id="choice-eatery" href="https://cal.com/oddjob-bath/kitchen-porter" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/kitchen-porter?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book relief kitchen porter or dishwasher cover"><b>Pubs &amp; restaurants</b>Relief kitchen porter / dishwasher. At least 3 hours' notice</a>
+      <a class="choice" id="choice-courier" href="https://cal.com/oddjob-bath/courier" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/courier?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a courier or errand run"><b>Courier or errand run</b>Local deliveries by bike</a>
+      <a class="choice" id="choice-evening" href="https://cal.com/oddjob-bath/evening-rider" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/evening-rider?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book an evening delivery rider"><b>Evening delivery rider (5–9pm or 6–10pm)</b>One local rider for the night, by bike</a>
     </div>
     <div class="panel" id="book-panel" hidden aria-live="polite"></div>
     <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you choose a type, and its own privacy terms apply. Nothing on this page tracks you.</p>
@@ -266,6 +266,8 @@
 
   // Book a slot. Without JS the choices are plain links to the Cal.com pages (new tab).
   // With JS, choosing one loads that booking page inline. Nothing is loaded until a choice is made.
+  // ui.autoscroll=false tells Cal not to scroll this page when a date is picked.
+  // The iframe stays a fixed height and scrolls inside itself.
   (function () {
     var panel = $("book-panel");
     var ids = ["choice-home", "choice-eatery", "choice-courier", "choice-evening"];
