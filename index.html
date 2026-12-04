@@ -84,6 +84,12 @@
   #book .choice[aria-pressed="true"] b{color:var(--k)}
   #book .choice:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
   #book .panel{margin-bottom:.8rem}
+  #book .hours{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .4rem;margin:0 0 .55rem}
+  #book .hours span{font-weight:700;margin-right:.15rem}
+  #book .hour{background:#1f1f1f;color:var(--w);border:.15rem solid var(--y);font:700 1.05rem/1 B,system-ui,sans-serif;padding:.5rem .75rem;cursor:pointer;border-radius:0}
+  #book .hour[aria-pressed="true"]{background:var(--y);color:var(--k)}
+  #book .hour:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
+  #book .hours-note{font-weight:700;margin:0 0 .55rem}
   #book iframe{display:block;width:100%;height:700px;border:.2rem solid var(--y);background:var(--w)}
   #book .newtab{display:block;font-weight:700;margin:.5rem 0 0}
   #book .small{font-size:.85rem;color:#aaa;margin-top:.6rem}
@@ -268,36 +274,139 @@
   // With JS, choosing one loads that booking page inline. Nothing is loaded until a choice is made.
   // ui.autoscroll=false tells Cal not to scroll this page when a date is picked.
   // The iframe stays a fixed height and scrolls inside itself.
+  // hideEventTypeDetails is an embed ui config, not a query param: Cal ignores
+  // ?hideEventTypeDetails=true while embed=true. We send it once the iframe is ready.
   (function () {
     var panel = $("book-panel");
     var ids = ["choice-home", "choice-eatery", "choice-courier", "choice-evening"];
-    function choose(id) {
-      var i, a, chosen = $(id);
+    var hours = 1;
+    var current = null;
+
+    function pageTop() {
+      return window.pageYOffset || document.documentElement.scrollTop || 0;
+    }
+    function hold(y) {
+      window.scrollTo(0, y);
+      setTimeout(function () { window.scrollTo(0, y); }, 0);
+      setTimeout(function () { window.scrollTo(0, y); }, 60);
+    }
+    function minutesFor(id) {
+      return (id === "choice-evening" ? 4 : hours) * 60;
+    }
+    function withDuration(base, mins) {
+      return base + (base.indexOf("?") === -1 ? "?" : "&") + "duration=" + mins;
+    }
+    function tellCal(frame) {
+      if (!frame || !frame.contentWindow) return;
+      frame.contentWindow.postMessage({
+        originator: "CAL",
+        method: "ui",
+        arg: { hideEventTypeDetails: true }
+      }, "*");
+    }
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      var kind;
+      if (!d || d.originator !== "CAL") return;
+      kind = d.type || d.fullType || "";
+      if (String(kind).indexOf("__iframeReady") === -1) return;
+      var frame = panel.querySelector("iframe");
+      if (!frame || e.source !== frame.contentWindow) return;
+      tellCal(frame);
+    });
+    function markHours() {
+      var buttons = panel.querySelectorAll(".hour");
+      var i;
+      for (i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-h") === String(hours) ? "true" : "false");
+      }
+    }
+    function paintHours(id) {
+      var bar = $("book-hours");
+      var note = $("book-hours-note");
+      var n;
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.className = "hours";
+        bar.id = "book-hours";
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", "How long");
+        var lab = document.createElement("span");
+        lab.appendChild(document.createTextNode("How long"));
+        bar.appendChild(lab);
+        for (n = 1; n <= 4; n++) {
+          (function (len) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "hour";
+            b.setAttribute("data-h", String(len));
+            b.appendChild(document.createTextNode(len + "h"));
+            b.onmousedown = function () { b._y = pageTop(); };
+            b.onclick = function () {
+              var y = typeof b._y === "number" ? b._y : pageTop();
+              if (hours !== len) {
+                hours = len;
+                markHours();
+                if (current && current !== "choice-evening") load(current, y);
+              }
+              hold(y);
+            };
+            bar.appendChild(b);
+          })(n);
+        }
+        note = document.createElement("p");
+        note.className = "hours-note";
+        note.id = "book-hours-note";
+        note.appendChild(document.createTextNode("4 hours (evening shift)"));
+        panel.appendChild(bar);
+        panel.appendChild(note);
+      }
+      bar.hidden = id === "choice-evening";
+      note.hidden = id !== "choice-evening";
+      markHours();
+    }
+    function load(id, y) {
+      var i, chosen = $(id), link, f, mins;
+      current = id;
+      if (typeof y !== "number") y = pageTop();
       for (i = 0; i < ids.length; i++) $(ids[i]).setAttribute("aria-pressed", ids[i] === id ? "true" : "false");
-      while (panel.firstChild) panel.removeChild(panel.firstChild);
-      var f = document.createElement("iframe");
-      f.setAttribute("src", chosen.getAttribute("data-embed"));
+      paintHours(id);
+      link = panel.querySelector("a.newtab");
+      if (!link) {
+        link = document.createElement("a");
+        link.className = "newtab";
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener");
+        link.appendChild(document.createTextNode("Calendar not showing? Open it in a new tab"));
+        panel.appendChild(link);
+      }
+      mins = minutesFor(id);
+      f = panel.querySelector("iframe");
+      if (f) panel.removeChild(f);
+      f = document.createElement("iframe");
+      f.setAttribute("src", withDuration(chosen.getAttribute("data-embed"), mins));
       f.setAttribute("title", chosen.getAttribute("data-title"));
       f.setAttribute("loading", "lazy");
       f.setAttribute("scrolling", "yes");
-      panel.appendChild(f);
-      a = document.createElement("a");
-      a.className = "newtab";
-      a.setAttribute("href", chosen.getAttribute("href"));
-      a.setAttribute("target", "_blank");
-      a.setAttribute("rel", "noopener");
-      a.appendChild(document.createTextNode("Calendar not showing? Open it in a new tab"));
-      panel.appendChild(a);
+      f.onload = function () {
+        tellCal(f);
+        setTimeout(function () { tellCal(f); }, 400);
+        hold(y);
+      };
+      panel.insertBefore(f, link);
+      link.setAttribute("href", withDuration(chosen.getAttribute("href"), mins));
       panel.hidden = false;
+      hold(y);
     }
     for (var k = 0; k < ids.length; k++) {
       (function (id) {
         var c = $(id);
         c.setAttribute("aria-pressed", "false");
         c.setAttribute("role", "button");
+        c.onmousedown = function () { c._y = pageTop(); };
         c.onclick = function (e) {
           if (e && e.preventDefault) e.preventDefault();
-          choose(id);
+          load(id, typeof c._y === "number" ? c._y : pageTop());
           return false;
         };
       })(ids[k]);
