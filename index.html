@@ -46,17 +46,26 @@
   .wrap{max-width:34rem;margin:0 auto;padding:0 1.1rem}
   .stripe{height:.8rem;background:repeating-linear-gradient(45deg,var(--y) 0 .8rem,var(--k) .8rem 1.6rem)}
   header{background:var(--y);color:var(--k);padding:1.2rem 0 1.6rem}
-  .mug{width:min(15rem,70%);aspect-ratio:5/6;margin:0 auto 1rem;border:.3rem solid var(--k);background:#d9d4c7;position:relative;overflow:hidden}
+  .mug{width:70%;max-width:15rem;height:18rem;margin:0 auto 1rem;border:.3rem solid var(--k);background:#d9d4c7;position:relative;overflow:hidden}
+  @supports (aspect-ratio: 5 / 6) {
+    .mug{width:min(15rem,70%);height:auto;aspect-ratio:5/6}
+  }
   .mug img{width:100%;height:100%;object-fit:cover;display:block}
   .mug .tag{position:absolute;left:0;right:0;top:0;background:var(--y);color:var(--k);font-weight:700;font-size:.78rem;text-align:center;padding:.25rem}
-  h1{font:900 clamp(3rem,14.5vw,5rem)/.9 BC,Impact,sans-serif;text-transform:uppercase;text-align:center}
+  h1{font-family:BC,Impact,sans-serif;font-weight:900;font-size:3rem;line-height:.9;text-transform:uppercase;text-align:center}
+  @supports (font-size: clamp(3rem, 14.5vw, 5rem)) {
+    h1{font-size:clamp(3rem,14.5vw,5rem)}
+  }
   .area{text-align:center;font-weight:700;margin-top:.5rem}
   section{padding:1.8rem 0}
   h2{font:900 2rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y);margin-bottom:.9rem}
-  ul.jobs{list-style:none;display:grid;gap:.5rem}
+  ul.jobs{list-style:none;display:grid;grid-gap:.5rem;gap:.5rem}
   ul.jobs li{background:#1f1f1f;border-left:.4rem solid var(--y);padding:.6rem .8rem;font-weight:700}
   .strap{background:var(--y);color:var(--k);padding:1.6rem 0;text-align:center}
-  .strap .wrap > p{font:900 clamp(1.9rem,8.5vw,2.6rem)/1.05 BC,Impact,sans-serif;text-transform:uppercase}
+  .strap .wrap > p{font-family:BC,Impact,sans-serif;font-weight:900;font-size:1.9rem;line-height:1.05;text-transform:uppercase}
+  @supports (font-size: clamp(1.9rem, 8.5vw, 2.6rem)) {
+    .strap .wrap > p{font-size:clamp(1.9rem,8.5vw,2.6rem)}
+  }
   .strap p a{text-decoration:underline;text-decoration-thickness:.2rem;text-underline-offset:.2rem}
   .strap small{display:block;font:400 .95rem/1.3 B,sans-serif;margin-top:.7rem;text-transform:none}
   #tips{display:none;background:var(--w);color:var(--k);margin:1.1rem auto 0;max-width:26rem;padding:1.1rem;text-align:left;border:.3rem solid var(--k)}
@@ -66,7 +75,7 @@
   #tips .btn.off{background:#ddd;color:#555}
   #tips .opt{margin-bottom:1rem}
   #tips .soon{font-size:.95rem;color:#444;margin:-.2rem 0 .3rem}
-  #tips code{display:block;word-break:break-all;background:#eee;padding:.5rem;font:700 1rem/1.3 monospace;user-select:all;margin:.4rem 0}
+  #tips code{display:block;word-break:break-all;background:#eee;padding:.5rem;font:700 1rem/1.3 monospace;-webkit-user-select:all;user-select:all;margin:.4rem 0}
   #tips .copy{font:700 1rem B,sans-serif;padding:.5rem .8rem;background:var(--y);border:.15rem solid var(--k);color:var(--k);cursor:pointer}
   #tips .lnqr{display:block;width:9rem;height:9rem;margin:.6rem 0}
   #tips .close{display:inline-block;font-weight:700}
@@ -77,19 +86,23 @@
   /* ---- Book a slot ---- */
   #book{border-bottom:.4rem solid var(--y)}
   #book .lead{margin-bottom:.9rem}
-  #book .choices{display:grid;gap:.6rem;margin-bottom:.8rem}
+  #book .choices{display:grid;grid-gap:.6rem;gap:.6rem;margin-bottom:.8rem}
   #book .choice{display:block;text-align:left;background:#1f1f1f;color:var(--w);border:.2rem solid var(--y);font:700 1.15rem/1.25 B,system-ui,sans-serif;text-decoration:none;padding:.85rem 1rem;cursor:pointer;width:100%;border-radius:0}
   #book .choice b{display:block;font:900 1.6rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y);margin-bottom:.15rem}
   #book .choice[aria-pressed="true"]{background:var(--y);color:var(--k)}
   #book .choice[aria-pressed="true"] b{color:var(--k)}
   #book .choice:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
   #book .panel{margin-bottom:.8rem}
-  #book .hours{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .4rem;margin:0 0 .55rem}
-  #book .hours span{font-weight:700;margin-right:.15rem}
-  #book .hour{background:#1f1f1f;color:var(--w);border:.15rem solid var(--y);font:700 1.05rem/1 B,system-ui,sans-serif;padding:.5rem .75rem;cursor:pointer;border-radius:0}
+  #book .hours{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 .55rem}
+  #book .hours span{font-weight:700;margin:0 .4rem .35rem 0}
+  #book .hour{background:#1f1f1f;color:var(--w);border:.15rem solid var(--y);font:700 1.05rem/1 B,system-ui,sans-serif;padding:.5rem .75rem;margin:0 .4rem .35rem 0;cursor:pointer;border-radius:0}
+  @supports (gap: 1rem) {
+    #book .hours{gap:.35rem .4rem}
+    #book .hours span{margin:0 .15rem 0 0}
+    #book .hour{margin:0}
+  }
   #book .hour[aria-pressed="true"]{background:var(--y);color:var(--k)}
   #book .hour:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
-  #book .hours-note{font-weight:700;margin:0 0 .55rem}
   #book iframe{display:block;width:100%;height:700px;border:.2rem solid var(--y);background:var(--w)}
   #book .newtab{display:block;font-weight:700;margin:.2rem 0 .7rem;color:var(--y)}
   #book .booker .status{font-weight:700;margin:0 0 .6rem}
@@ -106,8 +119,12 @@
   #book .done{font-weight:700}
   #book .small{font-size:.85rem;color:#aaa;margin-top:.6rem}
   /* ---- Request a job form ---- */
-  nav.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .6rem;margin-top:.8rem;font-weight:700;font-size:1rem}
-  nav.jump a{background:var(--k);color:var(--y);text-decoration:none;padding:.35rem .7rem}
+  nav.jump{display:flex;flex-wrap:wrap;justify-content:center;margin-top:.8rem;font-weight:700;font-size:1rem}
+  nav.jump a{background:var(--k);color:var(--y);text-decoration:none;padding:.35rem .7rem;margin:.2rem .3rem}
+  @supports (gap: 1rem) {
+    nav.jump{gap:.4rem .6rem}
+    nav.jump a{margin:0}
+  }
   #request{border-top:.4rem solid var(--y)}
   #request .lead{margin-bottom:.8rem}
   #request .note{background:#1f1f1f;border-left:.4rem solid var(--y);padding:.6rem .8rem;margin-bottom:1rem;font-size:1rem}
@@ -152,13 +169,10 @@
     <h2>Book a slot</h2>
     <p class="lead">Pick a time and it's booked straight away. Instant booking, 8am to 10pm every day, up to a week ahead, within 3 miles of central Bath. For anything else, use the form below or text <span id="book-phone">me</span>.</p>
     <div class="choices" id="book-choices">
-      <a class="choice" id="choice-home" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a home or garden odd job"><b>Home &amp; garden odd jobs</b>At least 3 hours' notice</a>
-      <a class="choice" id="choice-eatery" href="https://cal.com/oddjob-bath/kitchen-porter" target="_blank" rel="noopener" data-event-id="8143697" data-embed="https://cal.com/oddjob-bath/kitchen-porter?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book relief kitchen porter or dishwasher cover"><b>Pubs &amp; restaurants</b>Relief kitchen porter / dishwasher. At least 3 hours' notice</a>
-      <a class="choice" id="choice-courier" href="https://cal.com/oddjob-bath/courier" target="_blank" rel="noopener" data-event-id="8171871" data-embed="https://cal.com/oddjob-bath/courier?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a courier or errand run"><b>Courier or errand run</b>Local deliveries by bike</a>
-      <a class="choice" id="choice-evening" href="https://cal.com/oddjob-bath/evening-rider" target="_blank" rel="noopener" data-event-id="8171878" data-fixed-length="1" data-embed="https://cal.com/oddjob-bath/evening-rider?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book an evening delivery rider"><b>Evening delivery rider (5–9pm or 6–10pm)</b>One local rider for the night, by bike</a>
+      <a class="choice" id="choice-book" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a slot"><b>Book a slot</b>At least 3 hours' notice</a>
     </div>
     <div class="panel" id="book-panel" hidden aria-live="polite"></div>
-    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you choose a type, and its own privacy terms apply. Nothing on this page tracks you. If the calendar does not load, pick a time here instead. That still books through Cal.com.</p>
+    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you tap Book a slot, and its own privacy terms apply. Nothing on this page tracks you. If the calendar does not load, pick a time here instead. That still books through Cal.com.</p>
   </section>
 
   <section class="wrap" id="jobs">
@@ -173,6 +187,7 @@
       <li>Flat-pack building</li>
       <li>Waiting in for deliveries</li>
       <li>Dog walking</li>
+      <li>Relief kitchen porter / dishwasher cover for pubs and restaurants</li>
       <li>Courier and errand runs, by bike: local deliveries, prescription and shopping runs, key drop-offs, parcels to the post office</li>
       <li>Book a rider for the evening: takeaways and restaurants, one local rider for the night instead of paying platform commission. By bike, a scooter later</li>
       <li>...and most other things. Just ask.</li>
@@ -284,18 +299,19 @@
   function $(id) { return document.getElementById(id); }
   $("area").textContent = AREA;
 
-  // Book a slot. Without JS the choices are plain links to the Cal.com pages (new tab).
-  // With JS, choosing one loads that page in an iframe when this browser can run it.
-  // Cal.com's own script uses class static blocks, which need Chrome 94 or newer.
-  // A Huawei P20 Pro on EMUI still has Chromium 92, so that script never parses and
-  // the iframe stays blank. Those browsers get a plain time picker on this page instead.
+  // Book a slot. Without JS the button is a plain link to the Cal.com page (new tab).
+  // With JS, tapping it loads that page in an iframe when this browser can run it.
+  // Cal.com's own script uses class static blocks, which need Chrome 94, Firefox 93
+  // or Safari 16.4. A Huawei P20 Pro on EMUI still has Chromium 92, and other
+  // browsers from around then fail the same check, so the iframe stays blank.
+  // Those browsers get a plain time picker on this page instead.
   // The Cal.com link stays either way.
   // ui.autoscroll=false tells Cal not to scroll this page when a date is picked.
   // hideEventTypeDetails is an embed ui config, not a query param: Cal ignores
   // ?hideEventTypeDetails=true while embed=true. We send it once the iframe is ready.
   (function () {
     var panel = $("book-panel");
-    var ids = ["choice-home", "choice-eatery", "choice-courier", "choice-evening"];
+    var ids = ["choice-book"];
     var hours = 1;
     var current = null;
     var booker = null;
@@ -311,8 +327,32 @@
       calJsOk = false;
     }
 
-    function minutesFor(id) {
-      return (id === "choice-evening" ? 4 : hours) * 60;
+    function minutesFor() {
+      return hours * 60;
+    }
+    // N-hour bookings step by N hours from the earliest free start that day.
+    // A 3-hour day that opens at 8:00 offers 8:00, 11:00, 14:00, not every hour.
+    // If the morning is already gone or booked, the first time Cal.com still
+    // lists becomes the start of the steps. This only filters the list drawn
+    // on this page. The embedded calendar uses Cal.com's own times.
+    function blockStarts(times, stepHours) {
+      var i, parsed, earliest, step, out, diff, ms;
+      if (!times || !times.length || !(stepHours > 0)) return times || [];
+      parsed = [];
+      earliest = null;
+      for (i = 0; i < times.length; i++) {
+        ms = new Date(times[i].start).getTime();
+        if (isNaN(ms)) continue;
+        parsed.push({ item: times[i], ms: ms });
+        if (earliest === null || ms < earliest) earliest = ms;
+      }
+      step = stepHours * 60 * 60 * 1000;
+      out = [];
+      for (i = 0; i < parsed.length; i++) {
+        diff = parsed[i].ms - earliest;
+        if (diff % step === 0) out.push(parsed[i].item);
+      }
+      return out;
     }
     function withDuration(base, mins) {
       return base + (base.indexOf("?") === -1 ? "?" : "&") + "duration=" + mins;
@@ -433,9 +473,8 @@
         buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-h") === String(hours) ? "true" : "false");
       }
     }
-    function paintHours(id) {
+    function paintHours() {
       var bar = $("book-hours");
-      var note = $("book-hours-note");
       var n;
       if (!bar) {
         bar = document.createElement("div");
@@ -457,21 +496,14 @@
               if (hours !== len) {
                 hours = len;
                 markHours();
-                if (current && current !== "choice-evening") load(current, false);
+                if (current) load(current, false);
               }
             };
             bar.appendChild(b);
           })(n);
         }
-        note = document.createElement("p");
-        note.className = "hours-note";
-        note.id = "book-hours-note";
-        note.appendChild(document.createTextNode("4 hours (evening shift)"));
         panel.appendChild(bar);
-        panel.appendChild(note);
       }
-      bar.hidden = id === "choice-evening";
-      note.hidden = id !== "choice-evening";
       markHours();
     }
     function ensureLink() {
@@ -546,7 +578,7 @@
       lab = fieldLabel("bk-reach", "How should I get back to you?", "");
       reach = document.createElement("select");
       reach.id = "bk-reach";
-      options = ["", "Phone call", "Text", "Email"];
+      options = ["", "Phone call", "Text", "WhatsApp", "Email"];
       for (i = 0; i < options.length; i++) {
         opt = document.createElement("option");
         opt.value = options[i];
@@ -555,7 +587,7 @@
       }
       lab.appendChild(reach);
       form.appendChild(lab);
-      addInput(form, "bk-phone", "Your number", "tel", "If you want a call or a text.", "tel");
+      addInput(form, "bk-phone", "Your number", "tel", "For a call, a text, or WhatsApp.", "tel");
       addInput(form, "bk-notes", "What needs doing?", "textarea", "", "off");
       err = textEl("p", "");
       err.className = "err";
@@ -608,7 +640,7 @@
       shown = 0;
       for (i = 0; i < keys.length; i++) {
         if (keys[i] < today || keys[i] > limit) continue;
-        times = days[keys[i]];
+        times = blockStarts(days[keys[i]], hours);
         if (!times || !times.length) continue;
         box.appendChild(textEl("p", dayHeading(times[0].start))).className = "day";
         row = document.createElement("div");
@@ -631,17 +663,16 @@
     }
     function refreshSlots() {
       var chosen = current ? $(current) : null;
-      var eventId, fixed, token, box;
+      var eventId, token, box;
       if (!chosen) return;
       eventId = parseInt(chosen.getAttribute("data-event-id"), 10);
-      fixed = chosen.getAttribute("data-fixed-length") === "1";
       if (!eventId) return;
       token = ++slotToken;
       box = $("booker-slots");
       box.hidden = false;
       while (box.firstChild) box.removeChild(box.firstChild);
       box.appendChild(textEl("p", "Loading times…"));
-      xhrJson("GET", slotsUrl(eventId, minutesFor(current), fixed), null, function (status, data) {
+      xhrJson("GET", slotsUrl(eventId, minutesFor()), null, function (status, data) {
         if (token !== slotToken) return;
         if (status < 200 || status >= 300) {
           while (box.firstChild) box.removeChild(box.firstChild);
@@ -651,13 +682,12 @@
         renderSlots(data);
       });
     }
-    function slotsUrl(eventId, mins, fixed) {
+    function slotsUrl(eventId, mins) {
       var start = londonISODate(new Date());
       var end = addDays(start, 7);
-      var url = "https://api.cal.com/v2/slots?eventTypeId=" + encodeURIComponent(String(eventId)) +
-        "&start=" + start + "&end=" + end + "&timeZone=" + encodeURIComponent("Europe/London");
-      if (!fixed) url += "&duration=" + mins;
-      return url;
+      return "https://api.cal.com/v2/slots?eventTypeId=" + encodeURIComponent(String(eventId)) +
+        "&start=" + start + "&end=" + end + "&timeZone=" + encodeURIComponent("Europe/London") +
+        "&duration=" + mins;
     }
     function bookingError(data) {
       var msg = "";
@@ -665,13 +695,15 @@
       else if (data && data.message) msg = String(data.message);
       if (msg.indexOf("past") !== -1) return "That time has passed. Pick another.";
       if (msg.indexOf("invalid_number") !== -1) return "Check the phone number. Use a full UK number, like 07123 456789.";
+      if (msg.indexOf("WhatsApp") !== -1 && msg.indexOf("Invalid option") !== -1) {
+        return "WhatsApp is not on the booking calendar yet. Choose phone, text or email, or use the WhatsApp button at the bottom of the page.";
+      }
       if (msg.length > 280) return msg.substring(0, 280);
       return msg;
     }
     function submitBooking() {
       var chosen = $(current);
       var eventId = parseInt(chosen.getAttribute("data-event-id"), 10);
-      var fixed = chosen.getAttribute("data-fixed-length") === "1";
       var name = trim($("bk-name").value);
       var email = trim($("bk-email").value);
       var address = trim($("bk-address").value);
@@ -688,7 +720,7 @@
       if (!looksLikeEmail(email)) missing.push("your email");
       if (!address) missing.push("the address");
       if (!reach) missing.push("how I should get back to you");
-      if ((reach === "Phone call" || reach === "Text") && !phone) missing.push("your number");
+      if ((reach === "Phone call" || reach === "Text" || reach === "WhatsApp") && !phone) missing.push("your number");
       if (missing.length) {
         err.textContent = "Please add " + missing.join(", ") + ".";
         err.hidden = false;
@@ -706,7 +738,7 @@
         bookingFieldsResponses: responses
       };
       if (phone) payload.attendee.phoneNumber = normalPhone(phone);
-      if (!fixed) payload.lengthInMinutes = minutesFor(current);
+      payload.lengthInMinutes = minutesFor();
       go = $("booker-go");
       go.disabled = true;
       go.textContent = "Booking…";
@@ -776,8 +808,8 @@
       var i, chosen = $(id), mins;
       current = id;
       for (i = 0; i < ids.length; i++) $(ids[i]).setAttribute("aria-pressed", ids[i] === id ? "true" : "false");
-      paintHours(id);
-      mins = minutesFor(id);
+      paintHours();
+      mins = minutesFor();
       ensureLink().setAttribute("href", withDuration(chosen.getAttribute("href"), mins));
       clearPick();
       if (calJsOk) mountFrame(chosen, mins);
