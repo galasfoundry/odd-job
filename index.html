@@ -31,6 +31,9 @@
 
   // Area line shown on the page. TODO: Robin to confirm he is happy to say this publicly.
   var AREA = "Bath and thereabouts";
+
+  // Filled in when someone taps Open in WhatsApp. Public wording only.
+  var WHATSAPP_TEXT = "Hi Robin, I saw ODD JOB in Bath. I'd like to ask about an odd job.";
 </script>
 <!-- ================================================================ -->
 
@@ -148,9 +151,65 @@
   #req-out p.small{font-size:.95rem;color:#ccc}
   .err{color:#ff8a80;font-weight:700;margin-top:.8rem}
   [hidden]{display:none!important}
+  /* ---- Choice when the page opens (poster QR lands here) ----
+     The booking page still loads underneath. Open in WhatsApp is the
+     big button. Continue reveals this page. A checkbox, not a hash,
+     so Book / Jobs / Tips links keep working afterwards.
+     No new files. position, :checked and sibling CSS work on a
+     Huawei P20 Pro era browser. */
+  .gate-toggle{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0;opacity:0}
+  .gate{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:var(--y);color:var(--k);overflow:auto;display:flex;flex-direction:column}
+  .gate-toggle:checked ~ .gate{display:none}
+  .gate-toggle:not(:checked) ~ #app{visibility:hidden;position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;z-index:0}
+  .gate .stripe{flex:none}
+  .gate .wrap{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-top:1.1rem;padding-bottom:1.3rem}
+  .gate h1{color:var(--k)}
+  .gate .lead{text-align:center;font-weight:700;margin:.35rem 0 1.15rem}
+  .gate .area{margin-bottom:0}
+  .gate-wa,.gate-app{display:block;width:100%;text-align:center;text-decoration:none;cursor:pointer;font-weight:700;border:.22rem solid var(--k);font-family:B,system-ui,sans-serif;line-height:1.2}
+  .gate-wa{background:var(--k);color:var(--y);font-size:1.55rem;padding:1.15rem .8rem;margin:0 0 .45rem}
+  .gate-app{background:#fff;color:var(--k);font-size:1.2rem;padding:.95rem .8rem;margin:1rem 0 .45rem}
+  .gate .note{text-align:center;font-size:.95rem;font-weight:400;margin:0}
+  .gate-wa:focus,.gate-app:focus,.gate-toggle:focus ~ .gate .gate-app{outline:.2rem solid var(--k);outline-offset:.15rem}
+  .gate-wa:active{background:#000}
+  .gate-app:active{background:#ffe566}
 </style>
 </head>
 <body>
+<input type="checkbox" id="enter-app" class="gate-toggle" autocomplete="off">
+<div class="gate" id="gate">
+  <div class="stripe"></div>
+  <div class="wrap">
+    <h1>For odd jobs.</h1>
+    <p class="area" id="gate-area">Bath and thereabouts</p>
+    <p class="lead">Message Robin, or book here.</p>
+    <a class="gate-wa" id="gate-wa" href="https://wa.me/447384297187?text=Hi%20Robin%2C%20I%20saw%20ODD%20JOB%20in%20Bath.%20I%27d%20like%20to%20ask%20about%20an%20odd%20job.">Open in WhatsApp</a>
+    <p class="note">Chat with <span id="gate-phone">07384297187</span>. A short message is filled in. Nothing is sent until you press send.</p>
+    <label class="gate-app" for="enter-app">Continue to the ODD JOB app</label>
+    <p class="note">Book a slot, or send a request, on this page.</p>
+  </div>
+  <div class="stripe"></div>
+</div>
+<script>
+  // Fresh open (including the poster QR): show the choice.
+  // Continue is remembered if the phone comes back to this same page.
+  (function () {
+    var box = document.getElementById("enter-app");
+    var chose = false;
+    if (!box) return;
+    function fresh() { if (!chose) box.checked = false; }
+    box.onchange = function () {
+      if (!box.checked) return;
+      chose = true;
+      window.scrollTo(0, 0);
+    };
+    fresh();
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) fresh();
+    });
+  })();
+</script>
+<div id="app">
 <div class="stripe"></div>
 <header>
   <div class="wrap">
@@ -298,6 +357,7 @@
   // Choosing a job loads Cal.com, either in the iframe or through the time picker.
   function $(id) { return document.getElementById(id); }
   $("area").textContent = AREA;
+  if (AREA && $("gate-area")) $("gate-area").textContent = AREA;
 
   // Book a slot. Without JS the button is a plain link to the Cal.com page (new tab).
   // With JS, tapping it loads that page in an iframe when this browser can run it.
@@ -881,6 +941,12 @@
     wa.rel = "noopener";
     wa.textContent = "WhatsApp " + CONTACT_PHONE;
     wa.hidden = false;
+    var gateWa = $("gate-wa");
+    var gatePhone = $("gate-phone");
+    if (gatePhone) gatePhone.textContent = CONTACT_PHONE;
+    if (gateWa && typeof WHATSAPP_TEXT === "string") {
+      gateWa.href = "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(WHATSAPP_TEXT);
+    }
   }
   if (CONTACT_EMAIL) { var ea = $("email"); ea.href = "mailto:" + CONTACT_EMAIL; ea.textContent = "Email " + CONTACT_EMAIL; ea.hidden = false; have = true; }
   if (have) $("contactph").hidden = true;
@@ -997,5 +1063,6 @@
     function buildMessageText(v) { return BOOKING.buildMessage(v, false); }
   })();
 </script>
+</div>
 </body>
 </html>
