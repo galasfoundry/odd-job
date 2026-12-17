@@ -91,7 +91,19 @@
   #book .hour:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
   #book .hours-note{font-weight:700;margin:0 0 .55rem}
   #book iframe{display:block;width:100%;height:700px;border:.2rem solid var(--y);background:var(--w)}
-  #book .newtab{display:block;font-weight:700;margin:.5rem 0 0}
+  #book .newtab{display:block;font-weight:700;margin:.2rem 0 .7rem;color:var(--y)}
+  #book .booker .status{font-weight:700;margin:0 0 .6rem}
+  #book .day{font:900 1.15rem/1.2 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y);margin:.85rem 0 .35rem}
+  #book .slot{background:#fff;color:#111;border:0;font:700 1rem/1 B,system-ui,sans-serif;padding:.55rem .7rem;margin:0 .4rem .4rem 0;cursor:pointer}
+  #book .slot[aria-pressed="true"]{background:var(--y)}
+  #book .slot:focus,#book .booker button:focus,#book .booker input:focus,#book .booker select:focus,#book .booker textarea:focus{outline:.2rem solid #fff;outline-offset:.12rem}
+  #book .booker label{display:block;font-weight:700;margin:.75rem 0 .25rem}
+  #book .booker .hint{display:block;font-weight:400;font-size:.9rem;color:#bbb}
+  #book .booker input,#book .booker select,#book .booker textarea{display:block;width:100%;font:400 1rem/1.3 B,system-ui,sans-serif;color:#111;background:#fff;border:.15rem solid var(--y);border-radius:0;padding:.6rem}
+  #book .booker textarea{min-height:4.5rem}
+  #book .booker button.go{display:block;width:100%;margin-top:1rem;font:700 1.15rem B,sans-serif;padding:.85rem 1rem;background:var(--y);color:#111;border:0;cursor:pointer}
+  #book .booker button.go:disabled{background:#555;color:#ccc;cursor:not-allowed}
+  #book .done{font-weight:700}
   #book .small{font-size:.85rem;color:#aaa;margin-top:.6rem}
   /* ---- Request a job form ---- */
   nav.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .6rem;margin-top:.8rem;font-weight:700;font-size:1rem}
@@ -140,13 +152,13 @@
     <h2>Book a slot</h2>
     <p class="lead">Pick a time and it's booked straight away. Instant booking, 8am to 10pm every day, up to a week ahead, within 3 miles of central Bath. For anything else, use the form below or text <span id="book-phone">me</span>.</p>
     <div class="choices" id="book-choices">
-      <a class="choice" id="choice-home" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a home or garden odd job"><b>Home &amp; garden odd jobs</b>At least 3 hours' notice</a>
-      <a class="choice" id="choice-eatery" href="https://cal.com/oddjob-bath/kitchen-porter" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/kitchen-porter?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book relief kitchen porter or dishwasher cover"><b>Pubs &amp; restaurants</b>Relief kitchen porter / dishwasher. At least 3 hours' notice</a>
-      <a class="choice" id="choice-courier" href="https://cal.com/oddjob-bath/courier" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/courier?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a courier or errand run"><b>Courier or errand run</b>Local deliveries by bike</a>
-      <a class="choice" id="choice-evening" href="https://cal.com/oddjob-bath/evening-rider" target="_blank" rel="noopener" data-embed="https://cal.com/oddjob-bath/evening-rider?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book an evening delivery rider"><b>Evening delivery rider (5–9pm or 6–10pm)</b>One local rider for the night, by bike</a>
+      <a class="choice" id="choice-home" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a home or garden odd job"><b>Home &amp; garden odd jobs</b>At least 3 hours' notice</a>
+      <a class="choice" id="choice-eatery" href="https://cal.com/oddjob-bath/kitchen-porter" target="_blank" rel="noopener" data-event-id="8143697" data-embed="https://cal.com/oddjob-bath/kitchen-porter?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book relief kitchen porter or dishwasher cover"><b>Pubs &amp; restaurants</b>Relief kitchen porter / dishwasher. At least 3 hours' notice</a>
+      <a class="choice" id="choice-courier" href="https://cal.com/oddjob-bath/courier" target="_blank" rel="noopener" data-event-id="8171871" data-embed="https://cal.com/oddjob-bath/courier?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a courier or errand run"><b>Courier or errand run</b>Local deliveries by bike</a>
+      <a class="choice" id="choice-evening" href="https://cal.com/oddjob-bath/evening-rider" target="_blank" rel="noopener" data-event-id="8171878" data-fixed-length="1" data-embed="https://cal.com/oddjob-bath/evening-rider?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book an evening delivery rider"><b>Evening delivery rider (5–9pm or 6–10pm)</b>One local rider for the night, by bike</a>
     </div>
     <div class="panel" id="book-panel" hidden aria-live="polite"></div>
-    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you choose a type, and its own privacy terms apply. Nothing on this page tracks you.</p>
+    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you choose a type, and its own privacy terms apply. Nothing on this page tracks you. If the calendar does not load, pick a time here instead. That still books through Cal.com.</p>
   </section>
 
   <section class="wrap" id="jobs">
@@ -255,6 +267,7 @@
   <section class="wrap contact" id="contact">
     <h2>Get in touch</h2>
     <a class="btn" id="phone" href="#" hidden></a>
+    <a class="btn" id="whatsapp" href="https://wa.me/447384297187" target="_blank" rel="noopener" hidden>WhatsApp</a>
     <a class="btn" id="email" href="#" hidden></a>
     <div class="ph" id="contactph">PLACEHOLDER - Robin's contact details will go here.</div>
   </section>
@@ -266,14 +279,18 @@
 <div class="stripe"></div>
 
 <script>
-  // Fills the page from the settings at the top. No tracking, no network calls. Plain ES5.
+  // Fills the page from the settings at the top. Plain ES5.
+  // Choosing a job loads Cal.com, either in the iframe or through the time picker.
   function $(id) { return document.getElementById(id); }
   $("area").textContent = AREA;
 
   // Book a slot. Without JS the choices are plain links to the Cal.com pages (new tab).
-  // With JS, choosing one loads that booking page inline. Nothing is loaded until a choice is made.
+  // With JS, choosing one loads that page in an iframe when this browser can run it.
+  // Cal.com's own script uses class static blocks, which need Chrome 94 or newer.
+  // A Huawei P20 Pro on EMUI still has Chromium 92, so that script never parses and
+  // the iframe stays blank. Those browsers get a plain time picker on this page instead.
+  // The Cal.com link stays either way.
   // ui.autoscroll=false tells Cal not to scroll this page when a date is picked.
-  // The iframe stays a fixed height and scrolls inside itself.
   // hideEventTypeDetails is an embed ui config, not a query param: Cal ignores
   // ?hideEventTypeDetails=true while embed=true. We send it once the iframe is ready.
   (function () {
@@ -281,20 +298,32 @@
     var ids = ["choice-home", "choice-eatery", "choice-courier", "choice-evening"];
     var hours = 1;
     var current = null;
+    var booker = null;
+    var pickedStart = "";
+    var frameReady = false;
+    var frameToken = 0;
+    var slotToken = 0;
+    var calJsOk = false;
+    try {
+      Function("class C { static { this.a = 1 } }");
+      calJsOk = true;
+    } catch (err) {
+      calJsOk = false;
+    }
 
-    function pageTop() {
-      return window.pageYOffset || document.documentElement.scrollTop || 0;
-    }
-    function hold(y) {
-      window.scrollTo(0, y);
-      setTimeout(function () { window.scrollTo(0, y); }, 0);
-      setTimeout(function () { window.scrollTo(0, y); }, 60);
-    }
     function minutesFor(id) {
       return (id === "choice-evening" ? 4 : hours) * 60;
     }
     function withDuration(base, mins) {
       return base + (base.indexOf("?") === -1 ? "?" : "&") + "duration=" + mins;
+    }
+    function panelTop() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var top = y + panel.getBoundingClientRect().top - 8;
+      return top < 0 ? 0 : top;
+    }
+    function scrollPanel() {
+      setTimeout(function () { window.scrollTo(0, panelTop()); }, 0);
     }
     function tellCal(frame) {
       if (!frame || !frame.contentWindow) return;
@@ -304,15 +333,98 @@
         arg: { hideEventTypeDetails: true }
       }, "*");
     }
+    function trim(v) { return String(v == null ? "" : v).replace(/^\s+|\s+$/g, ""); }
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function formatLondon(date, numericDate) {
+      var opts, parts, o, i;
+      if (!window.Intl || !Intl.DateTimeFormat || !Intl.DateTimeFormat.prototype.formatToParts) return null;
+      opts = numericDate
+        ? { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }
+        : { timeZone: "Europe/London", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true };
+      parts = new Intl.DateTimeFormat("en-GB", opts).formatToParts(date);
+      o = {};
+      for (i = 0; i < parts.length; i++) if (parts[i].type !== "literal") o[parts[i].type] = parts[i].value;
+      return o;
+    }
+    function londonISODate(date) {
+      var bits = formatLondon(date, true);
+      if (!bits || !bits.year) return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+      return bits.year + "-" + bits.month + "-" + bits.day;
+    }
+    function addDays(iso, n) {
+      var p = iso.split("-");
+      var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n, 12, 0, 0));
+      return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+    }
+    function dayHeading(iso) {
+      var bits = formatLondon(new Date(iso), false);
+      if (!bits) return iso;
+      return bits.weekday + " " + bits.day + " " + bits.month;
+    }
+    function timeLabel(iso) {
+      var bits = formatLondon(new Date(iso), false);
+      var period;
+      if (!bits) return iso;
+      period = bits.dayPeriod ? String(bits.dayPeriod).toLowerCase() : "";
+      return bits.hour + ":" + bits.minute + (period ? " " + period : "");
+    }
+    function toUTC(iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) +
+        "T" + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds()) + "Z";
+    }
+    function normalPhone(v) {
+      var d = String(v || "").replace(/[^\d+]/g, "");
+      if (!d) return "";
+      if (d.charAt(0) === "0") return "+44" + d.substring(1);
+      if (d.charAt(0) !== "+") return "+" + d;
+      return d;
+    }
+    function looksLikeEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function textEl(tag, text) {
+      var n = document.createElement(tag);
+      n.appendChild(document.createTextNode(text));
+      return n;
+    }
+    function xhrJson(method, url, body, done) {
+      var x = new XMLHttpRequest();
+      var finished = false;
+      function finish(status, data) {
+        if (finished) return;
+        finished = true;
+        done(status, data);
+      }
+      x.open(method, url, true);
+      x.setRequestHeader("Accept", "application/json");
+      x.setRequestHeader("cal-api-version", method === "GET" ? "2024-09-04" : "2024-08-13");
+      if (body) x.setRequestHeader("Content-Type", "application/json");
+      x.onreadystatechange = function () {
+        var data = null;
+        if (x.readyState !== 4) return;
+        try { data = JSON.parse(x.responseText || "null"); } catch (e) { data = null; }
+        finish(x.status, data);
+      };
+      x.onerror = function () { finish(0, null); };
+      x.send(body ? JSON.stringify(body) : null);
+    }
     window.addEventListener("message", function (e) {
       var d = e.data;
-      var kind;
+      var kind, frame, h;
       if (!d || d.originator !== "CAL") return;
-      kind = d.type || d.fullType || "";
-      if (String(kind).indexOf("__iframeReady") === -1) return;
-      var frame = panel.querySelector("iframe");
+      frame = panel.querySelector("iframe");
       if (!frame || e.source !== frame.contentWindow) return;
-      tellCal(frame);
+      kind = d.type || d.fullType || "";
+      if (String(kind).indexOf("__iframeReady") !== -1) {
+        frameReady = true;
+        tellCal(frame);
+        if (booker && !pickedStart) booker.hidden = true;
+        return;
+      }
+      if (String(kind).indexOf("__dimensionChanged") !== -1 && d.data && d.data.iframeHeight > 320) {
+        h = d.data.iframeHeight;
+        frame.style.height = (h > 1800 ? 1800 : h) + "px";
+      }
     });
     function markHours() {
       var buttons = panel.querySelectorAll(".hour");
@@ -341,15 +453,12 @@
             b.className = "hour";
             b.setAttribute("data-h", String(len));
             b.appendChild(document.createTextNode(len + "h"));
-            b.onmousedown = function () { b._y = pageTop(); };
             b.onclick = function () {
-              var y = typeof b._y === "number" ? b._y : pageTop();
               if (hours !== len) {
                 hours = len;
                 markHours();
-                if (current && current !== "choice-evening") load(current, y);
+                if (current && current !== "choice-evening") load(current, false);
               }
-              hold(y);
             };
             bar.appendChild(b);
           })(n);
@@ -365,48 +474,330 @@
       note.hidden = id !== "choice-evening";
       markHours();
     }
-    function load(id, y) {
-      var i, chosen = $(id), link, f, mins;
-      current = id;
-      if (typeof y !== "number") y = pageTop();
-      for (i = 0; i < ids.length; i++) $(ids[i]).setAttribute("aria-pressed", ids[i] === id ? "true" : "false");
-      paintHours(id);
-      link = panel.querySelector("a.newtab");
-      if (!link) {
-        link = document.createElement("a");
-        link.className = "newtab";
-        link.setAttribute("target", "_blank");
-        link.setAttribute("rel", "noopener");
-        link.appendChild(document.createTextNode("Calendar not showing? Open it in a new tab"));
-        panel.appendChild(link);
+    function ensureLink() {
+      var link = panel.querySelector("a.newtab");
+      if (link) return link;
+      link = document.createElement("a");
+      link.className = "newtab";
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener");
+      link.appendChild(document.createTextNode("Calendar not showing? Open it in a new tab"));
+      panel.appendChild(link);
+      return link;
+    }
+    function placeBeforeFrame(node) {
+      var frame = panel.querySelector("iframe");
+      if (frame) panel.insertBefore(node, frame);
+      else panel.appendChild(node);
+    }
+    function fieldLabel(id, labelText, hint) {
+      var lab = document.createElement("label");
+      lab.setAttribute("for", id);
+      lab.appendChild(document.createTextNode(labelText));
+      if (hint) {
+        var s = document.createElement("span");
+        s.className = "hint";
+        s.appendChild(document.createTextNode(hint));
+        lab.appendChild(s);
       }
-      mins = minutesFor(id);
-      f = panel.querySelector("iframe");
+      return lab;
+    }
+    function addInput(parent, id, labelText, type, hint, auto) {
+      var lab = fieldLabel(id, labelText, hint);
+      var input = document.createElement(type === "textarea" ? "textarea" : "input");
+      if (type !== "textarea") input.type = type;
+      input.id = id;
+      if (auto) input.setAttribute("autocomplete", auto);
+      lab.appendChild(input);
+      parent.appendChild(lab);
+      return input;
+    }
+    function clearPick() {
+      pickedStart = "";
+      if ($("booker-form")) $("booker-form").hidden = true;
+      if ($("booker-done")) { $("booker-done").hidden = true; $("booker-done").textContent = ""; }
+      if ($("booker-slots")) $("booker-slots").hidden = false;
+      if ($("booker-err")) $("booker-err").hidden = true;
+    }
+    function ensureBooker() {
+      var form, reach, lab, opt, i, options, err, go;
+      if (booker) return booker;
+      booker = document.createElement("div");
+      booker.className = "booker";
+      booker.id = "booker";
+      booker.appendChild(textEl("p", ""));
+      booker.lastChild.className = "status";
+      booker.lastChild.id = "booker-status";
+      var slots = document.createElement("div");
+      slots.id = "booker-slots";
+      booker.appendChild(slots);
+      form = document.createElement("div");
+      form.id = "booker-form";
+      form.hidden = true;
+      form.appendChild(textEl("p", ""));
+      form.lastChild.id = "booker-chosen";
+      addInput(form, "bk-name", "Your name", "text", "", "name");
+      addInput(form, "bk-email", "Your email", "email", "For the booking confirmation.", "email");
+      addInput(form, "bk-address", "Address", "text", "Where I should come.", "street-address");
+      var postWrap = document.createElement("div");
+      postWrap.id = "bk-postcode-wrap";
+      addInput(postWrap, "bk-postcode", "Postcode", "text", "Within 3 miles of central Bath.", "postal-code");
+      form.appendChild(postWrap);
+      lab = fieldLabel("bk-reach", "How should I get back to you?", "");
+      reach = document.createElement("select");
+      reach.id = "bk-reach";
+      options = ["", "Phone call", "Text", "Email"];
+      for (i = 0; i < options.length; i++) {
+        opt = document.createElement("option");
+        opt.value = options[i];
+        opt.appendChild(document.createTextNode(options[i] || "Choose one..."));
+        reach.appendChild(opt);
+      }
+      lab.appendChild(reach);
+      form.appendChild(lab);
+      addInput(form, "bk-phone", "Your number", "tel", "If you want a call or a text.", "tel");
+      addInput(form, "bk-notes", "What needs doing?", "textarea", "", "off");
+      err = textEl("p", "");
+      err.className = "err";
+      err.id = "booker-err";
+      err.hidden = true;
+      form.appendChild(err);
+      go = document.createElement("button");
+      go.type = "button";
+      go.className = "go";
+      go.id = "booker-go";
+      go.appendChild(document.createTextNode("Book this time"));
+      go.onclick = submitBooking;
+      form.appendChild(go);
+      booker.appendChild(form);
+      var done = textEl("p", "");
+      done.className = "done";
+      done.id = "booker-done";
+      done.hidden = true;
+      booker.appendChild(done);
+      placeBeforeFrame(booker);
+      return booker;
+    }
+    function selectSlot(iso) {
+      var buttons, i;
+      pickedStart = iso;
+      buttons = $("booker-slots").querySelectorAll(".slot");
+      for (i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-start") === iso ? "true" : "false");
+      }
+      $("booker-form").hidden = false;
+      $("booker-done").hidden = true;
+      $("booker-chosen").textContent = "Selected: " + dayHeading(iso) + ", " + timeLabel(iso);
+      $("booker-err").hidden = true;
+      if ($("booker-form").scrollIntoView) $("booker-form").scrollIntoView(true);
+    }
+    function renderSlots(data) {
+      var box = $("booker-slots");
+      var days, keys, k, i, j, times, shown, today, limit, row;
+      while (box.firstChild) box.removeChild(box.firstChild);
+      days = data && data.data ? data.data : null;
+      if (!days) {
+        box.appendChild(textEl("p", "Could not load times. Use the link above, or text me."));
+        return;
+      }
+      keys = [];
+      for (k in days) if (Object.prototype.hasOwnProperty.call(days, k)) keys.push(k);
+      keys.sort();
+      today = londonISODate(new Date());
+      limit = addDays(today, 7);
+      shown = 0;
+      for (i = 0; i < keys.length; i++) {
+        if (keys[i] < today || keys[i] > limit) continue;
+        times = days[keys[i]];
+        if (!times || !times.length) continue;
+        box.appendChild(textEl("p", dayHeading(times[0].start))).className = "day";
+        row = document.createElement("div");
+        for (j = 0; j < times.length; j++) {
+          (function (iso) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "slot";
+            b.setAttribute("data-start", iso);
+            b.setAttribute("aria-pressed", "false");
+            b.appendChild(document.createTextNode(timeLabel(iso)));
+            b.onclick = function () { selectSlot(iso); };
+            row.appendChild(b);
+          })(times[j].start);
+        }
+        box.appendChild(row);
+        shown++;
+      }
+      if (!shown) box.appendChild(textEl("p", "No open times in the next week."));
+    }
+    function refreshSlots() {
+      var chosen = current ? $(current) : null;
+      var eventId, fixed, token, box;
+      if (!chosen) return;
+      eventId = parseInt(chosen.getAttribute("data-event-id"), 10);
+      fixed = chosen.getAttribute("data-fixed-length") === "1";
+      if (!eventId) return;
+      token = ++slotToken;
+      box = $("booker-slots");
+      box.hidden = false;
+      while (box.firstChild) box.removeChild(box.firstChild);
+      box.appendChild(textEl("p", "Loading times…"));
+      xhrJson("GET", slotsUrl(eventId, minutesFor(current), fixed), null, function (status, data) {
+        if (token !== slotToken) return;
+        if (status < 200 || status >= 300) {
+          while (box.firstChild) box.removeChild(box.firstChild);
+          box.appendChild(textEl("p", "Could not load times. Use the link above, or text me."));
+          return;
+        }
+        renderSlots(data);
+      });
+    }
+    function slotsUrl(eventId, mins, fixed) {
+      var start = londonISODate(new Date());
+      var end = addDays(start, 7);
+      var url = "https://api.cal.com/v2/slots?eventTypeId=" + encodeURIComponent(String(eventId)) +
+        "&start=" + start + "&end=" + end + "&timeZone=" + encodeURIComponent("Europe/London");
+      if (!fixed) url += "&duration=" + mins;
+      return url;
+    }
+    function bookingError(data) {
+      var msg = "";
+      if (data && data.error && data.error.message) msg = String(data.error.message);
+      else if (data && data.message) msg = String(data.message);
+      if (msg.indexOf("past") !== -1) return "That time has passed. Pick another.";
+      if (msg.indexOf("invalid_number") !== -1) return "Check the phone number. Use a full UK number, like 07123 456789.";
+      if (msg.length > 280) return msg.substring(0, 280);
+      return msg;
+    }
+    function submitBooking() {
+      var chosen = $(current);
+      var eventId = parseInt(chosen.getAttribute("data-event-id"), 10);
+      var fixed = chosen.getAttribute("data-fixed-length") === "1";
+      var name = trim($("bk-name").value);
+      var email = trim($("bk-email").value);
+      var address = trim($("bk-address").value);
+      var postWrap = $("bk-postcode-wrap");
+      var postcode = trim($("bk-postcode").value);
+      var reach = $("bk-reach").value;
+      var phone = trim($("bk-phone").value);
+      var notes = trim($("bk-notes").value);
+      var err = $("booker-err");
+      var missing = [];
+      var responses, payload, go;
+      if (!pickedStart) missing.push("a time");
+      if (!name) missing.push("your name");
+      if (!looksLikeEmail(email)) missing.push("your email");
+      if (!address) missing.push("the address");
+      if (!reach) missing.push("how I should get back to you");
+      if ((reach === "Phone call" || reach === "Text") && !phone) missing.push("your number");
+      if (missing.length) {
+        err.textContent = "Please add " + missing.join(", ") + ".";
+        err.hidden = false;
+        return;
+      }
+      responses = { "preferred-contact": reach };
+      if (!postWrap.hidden && postcode && postWrap.getAttribute("data-field")) responses[postWrap.getAttribute("data-field")] = postcode;
+      if (phone) responses["contact-number"] = normalPhone(phone);
+      if (notes) responses.notes = notes;
+      payload = {
+        start: toUTC(pickedStart),
+        eventTypeId: eventId,
+        attendee: { name: name, email: email, timeZone: "Europe/London", language: "en" },
+        location: { type: "attendeeAddress", address: address },
+        bookingFieldsResponses: responses
+      };
+      if (phone) payload.attendee.phoneNumber = normalPhone(phone);
+      if (!fixed) payload.lengthInMinutes = minutesFor(current);
+      go = $("booker-go");
+      go.disabled = true;
+      go.textContent = "Booking…";
+      err.hidden = true;
+      xhrJson("POST", "https://api.cal.com/v2/bookings", payload, function (status, data) {
+        go.disabled = false;
+        go.textContent = "Book this time";
+        if (status >= 200 && status < 300 && data && !data.error && data.status !== "error") {
+          $("booker-form").hidden = true;
+          $("booker-slots").hidden = true;
+          $("booker-status").textContent = "";
+          $("booker-done").hidden = false;
+          $("booker-done").textContent = "Booked for " + dayHeading(pickedStart) + ", " + timeLabel(pickedStart) + ". Cal.com will email the confirmation to " + email + ".";
+          if ($("booker-done").scrollIntoView) $("booker-done").scrollIntoView(true);
+          return;
+        }
+        if (!status) {
+          err.textContent = "Could not reach Cal.com. Check your connection, or use the link above.";
+        } else {
+          err.textContent = bookingError(data) || "That time could not be booked. Try another, or use the link above.";
+        }
+        err.hidden = false;
+      });
+    }
+    function openBooker(message) {
+      var chosen = $(current);
+      var postWrap, postField;
+      ensureBooker();
+      booker.hidden = false;
+      $("booker-status").textContent = message;
+      postWrap = $("bk-postcode-wrap");
+      postField = chosen.getAttribute("data-postcode-field") || "";
+      postWrap.hidden = !postField;
+      postWrap.setAttribute("data-field", postField);
+      refreshSlots();
+    }
+    function dropFrame() {
+      var f = panel.querySelector("iframe");
+      frameToken++;
+      frameReady = false;
       if (f) panel.removeChild(f);
+    }
+    function mountFrame(chosen, mins) {
+      var f = panel.querySelector("iframe");
+      var token;
+      if (f) panel.removeChild(f);
+      frameReady = false;
+      token = ++frameToken;
       f = document.createElement("iframe");
-      f.setAttribute("src", withDuration(chosen.getAttribute("data-embed"), mins));
-      f.setAttribute("title", chosen.getAttribute("data-title"));
-      f.setAttribute("loading", "lazy");
+      f.setAttribute("title", chosen.getAttribute("data-title") || "Booking calendar");
+      f.setAttribute("loading", "eager");
       f.setAttribute("scrolling", "yes");
+      f.style.height = "700px";
       f.onload = function () {
         tellCal(f);
         setTimeout(function () { tellCal(f); }, 400);
-        hold(y);
+        if (!booker || booker.hidden) scrollPanel();
       };
-      panel.insertBefore(f, link);
-      link.setAttribute("href", withDuration(chosen.getAttribute("href"), mins));
+      panel.appendChild(f);
+      f.setAttribute("src", withDuration(chosen.getAttribute("data-embed"), mins));
+      setTimeout(function () {
+        if (token !== frameToken || frameReady) return;
+        openBooker("The calendar did not load. Pick a time here, or use the link above.");
+      }, 12000);
+    }
+    function load(id, fromChoice) {
+      var i, chosen = $(id), mins;
+      current = id;
+      for (i = 0; i < ids.length; i++) $(ids[i]).setAttribute("aria-pressed", ids[i] === id ? "true" : "false");
+      paintHours(id);
+      mins = minutesFor(id);
+      ensureLink().setAttribute("href", withDuration(chosen.getAttribute("href"), mins));
+      clearPick();
+      if (calJsOk) mountFrame(chosen, mins);
+      else dropFrame();
+      if (!calJsOk) {
+        openBooker("The calendar does not run in this browser. Pick a time here, or use the link above.");
+      } else if (booker && !booker.hidden) {
+        openBooker("The calendar did not load. Pick a time here, or use the link above.");
+      }
       panel.hidden = false;
-      hold(y);
+      if (fromChoice) scrollPanel();
     }
     for (var k = 0; k < ids.length; k++) {
       (function (id) {
         var c = $(id);
         c.setAttribute("aria-pressed", "false");
         c.setAttribute("role", "button");
-        c.onmousedown = function () { c._y = pageTop(); };
         c.onclick = function (e) {
           if (e && e.preventDefault) e.preventDefault();
-          load(id, typeof c._y === "number" ? c._y : pageTop());
+          load(id, true);
           return false;
         };
       })(ids[k]);
@@ -448,7 +839,17 @@
     $("mugtag").hidden = true;
   }
   var have = false;
-  if (CONTACT_PHONE) { var pa = $("phone"); pa.href = "tel:" + CONTACT_PHONE.replace(/\s+/g, ""); pa.textContent = "Call or text " + CONTACT_PHONE; pa.hidden = false; have = true; }
+  if (CONTACT_PHONE) {
+    var pa = $("phone"); pa.href = "tel:" + CONTACT_PHONE.replace(/\s+/g, ""); pa.textContent = "Call or text " + CONTACT_PHONE; pa.hidden = false; have = true;
+    var waDigits = CONTACT_PHONE.replace(/[^\d]/g, "");
+    if (waDigits.charAt(0) === "0") waDigits = "44" + waDigits.substring(1);
+    var wa = $("whatsapp");
+    wa.href = "https://wa.me/" + waDigits;
+    wa.target = "_blank";
+    wa.rel = "noopener";
+    wa.textContent = "WhatsApp " + CONTACT_PHONE;
+    wa.hidden = false;
+  }
   if (CONTACT_EMAIL) { var ea = $("email"); ea.href = "mailto:" + CONTACT_EMAIL; ea.textContent = "Email " + CONTACT_EMAIL; ea.hidden = false; have = true; }
   if (have) $("contactph").hidden = true;
 </script>
