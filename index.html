@@ -17,7 +17,7 @@
   // After setting it, run:  .venv/bin/python make_tip_qr.py  (makes the little QR).
   var TIP_LIGHTNING_ADDRESS = "";
 
-  // TODO: Robin to supply - his card tip page (e.g. a Ko-fi link). Must start https://
+  // Ko-fi page for tips. The coffee links use this. Must start https://
   var TIP_CARD_URL = "https://ko-fi.com/robyn6020";
 
   // TODO: Robin to supply - contact details he is happy to show PUBLICLY.
@@ -53,6 +53,11 @@
   @supports (aspect-ratio: 5 / 6) {
     .mug{width:min(15rem,70%);height:auto;aspect-ratio:5/6}
   }
+  .mugrow{display:flex;align-items:flex-start;justify-content:center;margin:0 0 .85rem}
+  .mugrow .mug{width:52%;max-width:14.5rem;margin:0;flex:none}
+  @supports (aspect-ratio: 5 / 6) {
+    .mugrow .mug{height:auto;aspect-ratio:5/6}
+  }
   .mug img{width:100%;height:100%;object-fit:cover;display:block}
   .mug .tag{position:absolute;left:0;right:0;top:0;background:var(--y);color:var(--k);font-weight:700;font-size:.78rem;text-align:center;padding:.25rem}
   h1{font-family:BC,Impact,sans-serif;font-weight:900;font-size:3rem;line-height:.9;text-transform:uppercase;text-align:center}
@@ -71,17 +76,36 @@
   }
   .strap p a{text-decoration:underline;text-decoration-thickness:.2rem;text-underline-offset:.2rem}
   .strap small{display:block;font:400 .95rem/1.3 B,sans-serif;margin-top:.7rem;text-transform:none}
-  #tips{display:none;background:var(--w);color:var(--k);margin:1.1rem auto 0;max-width:26rem;padding:1.1rem;text-align:left;border:.3rem solid var(--k)}
-  #tips:target{display:block}
-  #tips h3{font:900 1.7rem/1 BC,Impact,sans-serif;text-transform:uppercase;margin-bottom:.7rem}
-  #tips .btn{text-decoration:none;background:var(--k);color:var(--y)}
-  #tips .btn.off{background:#ddd;color:#555}
-  #tips .opt{margin-bottom:1rem}
-  #tips .soon{font-size:.95rem;color:#444;margin:-.2rem 0 .3rem}
-  #tips code{display:block;word-break:break-all;background:#eee;padding:.5rem;font:700 1rem/1.3 monospace;-webkit-user-select:all;user-select:all;margin:.4rem 0}
-  #tips .copy{font:700 1rem B,sans-serif;padding:.5rem .8rem;background:var(--y);border:.15rem solid var(--k);color:var(--k);cursor:pointer}
-  #tips .lnqr{display:block;width:9rem;height:9rem;margin:.6rem 0}
-  #tips .close{display:inline-block;font-weight:700}
+  .tipblock{padding-top:1.45rem;padding-bottom:1.35rem}
+  .kofi{display:flex;align-items:center;text-align:left;text-decoration:none;background:#fff;color:#111;border:.24rem solid var(--y);padding:.8rem .85rem}
+  .kofi:focus{outline:.2rem solid var(--y);outline-offset:.16rem}
+  .kofi:active{background:#fff4b0}
+  .kofi-mark{flex:none;display:flex;align-items:center;justify-content:center;width:3.35rem;height:3.35rem;margin-right:.8rem;background:var(--y);color:#111;border:.16rem solid #111}
+  .kofi-mark svg{display:block;width:2.15rem;height:2.15rem}
+  .kofi-copy{display:block;min-width:0}
+  .kofi b{display:block;font:900 1.35rem/1 BC,Impact,sans-serif;text-transform:uppercase}
+  .kofi-sub{display:block;font:400 .98rem/1.3 B,system-ui,sans-serif;margin-top:.15rem}
+  .kofi-out{display:block;font-weight:700;font-size:.92rem;margin-top:.28rem}
+  .kofi-arrow{width:.95em;height:.95em;margin-left:.2rem;vertical-align:-.12em}
+  .kofi-sticker{display:flex;flex-direction:column;align-items:center;text-align:center;width:7.1rem;margin:1.25rem 0 0 .9rem;padding:.5rem .4rem .55rem;background:#fff;color:#111;border:.16rem solid #111;box-shadow:.14rem .16rem 0 #111;flex:none;-webkit-transform:rotate(-8deg);transform:rotate(-8deg)}
+  .kofi-sticker:focus{outline:.18rem solid #111;outline-offset:.1rem}
+  .kofi-sticker .kofi-mark{width:2.45rem;height:2.45rem;margin:0 0 .3rem}
+  .kofi-sticker .kofi-mark svg{width:1.65rem;height:1.65rem}
+  .kofi-sticker b{font-size:1.12rem;line-height:.95}
+  .kofi-sticker .kofi-sub{font-size:.8rem;line-height:1.2;margin-top:.18rem}
+  .kofi-sticker .kofi-out{font-size:.76rem;margin-top:.16rem}
+  @media (min-width: 32rem) {
+    .mugrow .mug{width:15rem;max-width:15rem}
+    .kofi-sticker{width:8.2rem;margin-top:1.7rem;margin-left:1.15rem;padding:.6rem .5rem .65rem}
+    .kofi-sticker b{font-size:1.28rem}
+    .kofi-sticker .kofi-sub{font-size:.88rem}
+    .kofi-sticker .kofi-out{font-size:.82rem}
+  }
+  #ln-detail{background:#fff;color:#111;border:.22rem solid var(--y);padding:.85rem;margin-top:.75rem}
+  #ln-detail p{margin-bottom:.35rem}
+  #ln-detail code{display:block;word-break:break-all;background:#eee;padding:.5rem;font:700 1rem/1.3 monospace;-webkit-user-select:all;user-select:all;margin:.4rem 0}
+  #ln-detail .copy{font:700 1rem B,sans-serif;padding:.5rem .8rem;background:var(--y);border:.15rem solid var(--k);color:var(--k);cursor:pointer}
+  #ln-detail .lnqr{display:block;width:9rem;height:9rem;margin:.6rem 0}
   .contact p{margin-bottom:.7rem}
   .btn{display:block;text-align:center;background:var(--y);color:var(--k);font-weight:700;text-decoration:none;padding:.9rem 1rem;margin-bottom:.6rem;font-size:1.2rem}
   .ph{border:.2rem dashed var(--y);padding:.7rem .8rem;color:var(--y);font-weight:700}
@@ -91,7 +115,7 @@
   #book .lead{margin-bottom:.9rem}
   #book .choices{display:grid;grid-gap:.6rem;gap:.6rem;margin-bottom:.8rem}
   #book .choice{display:block;text-align:left;background:#1f1f1f;color:var(--w);border:.2rem solid var(--y);font:700 1.15rem/1.25 B,system-ui,sans-serif;text-decoration:none;padding:.85rem 1rem;cursor:pointer;width:100%;border-radius:0}
-  #book .choice b{display:block;font:900 1.6rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y);margin-bottom:.15rem}
+  #book .choice b{display:block;font:900 1.6rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y)}
   #book .choice[aria-pressed="true"]{background:var(--y);color:var(--k)}
   #book .choice[aria-pressed="true"] b{color:var(--k)}
   #book .choice:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
@@ -154,7 +178,7 @@
   /* ---- Choice when the page opens (poster QR lands here) ----
      The booking page still loads underneath. Open in WhatsApp is the
      big button. Continue reveals this page. A checkbox, not a hash,
-     so Book / Jobs / Tips links keep working afterwards.
+     so Book / Jobs / Request / Contact links keep working afterwards.
      No new files. position, :checked and sibling CSS work on a
      Huawei P20 Pro era browser. */
   .gate-toggle{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0;opacity:0}
@@ -171,6 +195,8 @@
   .gate-app{background:#fff;color:var(--k);font-size:1.2rem;padding:.95rem .8rem;margin:1rem 0 .45rem}
   .gate .note{text-align:center;font-size:.95rem;font-weight:400;margin:0}
   .gate-wa:focus,.gate-app:focus,.gate-toggle:focus ~ .gate .gate-app{outline:.2rem solid var(--k);outline-offset:.15rem}
+  .gate .kofi{border:.18rem dashed #111;margin-top:1.2rem}
+  .gate .kofi:focus{outline-color:#111}
   .gate-wa:active{background:#000}
   .gate-app:active{background:#ffe566}
 </style>
@@ -187,6 +213,20 @@
     <p class="note">Chat with <span id="gate-phone">07384297187</span>. A short message is filled in. Nothing is sent until you press send.</p>
     <label class="gate-app" for="enter-app">Continue to the ODD JOB app</label>
     <p class="note">Book a slot, or send a request, on this page.</p>
+    <a class="kofi" id="gate-kofi" href="https://ko-fi.com/robyn6020" target="_blank" rel="noopener">
+      <span class="kofi-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <path fill="currentColor" d="M8 16h24v14a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z"/>
+          <path fill="none" stroke="currentColor" stroke-width="3" d="M32 20h4a5 5 0 0 1 0 10h-4"/>
+          <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M16 8c1 2 1 3 0 5M23 6c1 2.2 1 3.4 0 5.6M30 8c1 2 1 3 0 5"/>
+        </svg>
+      </span>
+      <span class="kofi-copy">
+        <b>Buy Robin a coffee</b>
+        <span class="kofi-sub">Tips on Ko-fi, separate from booking.</span>
+        <span class="kofi-out">Opens Ko-fi <svg class="kofi-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12L12 4M7 4h5v5"/></svg></span>
+      </span>
+    </a>
   </div>
   <div class="stripe"></div>
 </div>
@@ -213,22 +253,38 @@
 <div class="stripe"></div>
 <header>
   <div class="wrap">
-    <div class="mug" id="mug">
-      <img id="mugimg" src="assets/mugshot-placeholder.svg" alt="Placeholder cartoon of a man in a bowler hat">
-      <div class="tag" id="mugtag">PLACEHOLDER - photo of Robin coming soon</div>
+    <div class="mugrow">
+      <div class="mug" id="mug">
+        <img id="mugimg" src="assets/mugshot-placeholder.svg" alt="Placeholder cartoon of a man in a bowler hat">
+        <div class="tag" id="mugtag">PLACEHOLDER - photo of Robin coming soon</div>
+      </div>
+      <a class="kofi kofi-sticker" id="mug-kofi" href="https://ko-fi.com/robyn6020" target="_blank" rel="noopener">
+        <span class="kofi-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path fill="currentColor" d="M8 16h24v14a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z"/>
+            <path fill="none" stroke="currentColor" stroke-width="3" d="M32 20h4a5 5 0 0 1 0 10h-4"/>
+            <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M16 8c1 2 1 3 0 5M23 6c1 2.2 1 3.4 0 5.6M30 8c1 2 1 3 0 5"/>
+          </svg>
+        </span>
+        <span class="kofi-copy">
+          <b>Buy Robin a coffee</b>
+          <span class="kofi-sub">Tips on Ko-fi</span>
+          <span class="kofi-out">Opens Ko-fi <svg class="kofi-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12L12 4M7 4h5v5"/></svg></span>
+        </span>
+      </a>
     </div>
     <h1>For odd jobs.</h1>
     <p class="area" id="area"></p>
-    <nav class="jump" aria-label="On this page"><a href="#book">Book</a> <a href="#jobs">Jobs</a> <a href="#request">Request</a> <a href="#tips">Tips</a> <a href="#contact">Contact</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#book">Book</a> <a href="#jobs">Jobs</a> <a href="#request">Request</a> <a href="#contact">Contact</a></nav>
   </div>
 </header>
 
 <main>
   <section class="wrap" id="book">
     <h2>Book a slot</h2>
-    <p class="lead">Pick a time and it's booked straight away. Instant booking, 8am to 10pm every day, up to a week ahead, within 3 miles of central Bath. For anything else, use the form below or text <span id="book-phone">me</span>.</p>
+    <p class="lead">Pick a time and it's booked straight away. Instant booking, 8am to 10pm every day, at least 3 hours' notice, up to a week ahead, within 3 miles of central Bath. For anything else, use the form below or text <span id="book-phone">me</span>.</p>
     <div class="choices" id="book-choices">
-      <a class="choice" id="choice-book" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a slot"><b>Book a slot</b>At least 3 hours' notice</a>
+      <a class="choice" id="choice-book" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a slot"><b>Book a slot</b></a>
     </div>
     <div class="panel" id="book-panel" hidden aria-live="polite"></div>
     <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you tap Book a slot, and its own privacy terms apply. Nothing on this page tracks you. If the calendar does not load, pick a time here instead. That still books through Cal.com.</p>
@@ -316,27 +372,32 @@
 
   <div class="strap">
     <div class="wrap">
-      <p>No tools, no van, just labour.<br>Minimum wage (<a id="tip" href="#tips">plus tips</a>).</p>
-      <div id="tips">
-        <h3>Tip Robin</h3>
-        <div class="opt" id="opt-ln">
-          <p class="soon" id="ln-soon">Bitcoin tipping: coming soon.</p>
-          <a class="btn off" id="ln-btn" href="#tips" aria-disabled="true">Tip in Bitcoin (Lightning)</a>
-          <div id="ln-detail" hidden>
-            <p>Send any amount to this Lightning address:</p>
-            <code id="ln-addr"></code>
-            <button class="copy" id="ln-copy" type="button">Copy address</button>
-            <img class="lnqr" id="ln-qr" alt="QR code for the Lightning address" hidden>
-          </div>
-        </div>
-        <div class="opt" id="opt-card">
-          <p class="soon" id="card-soon">Card tipping: coming soon.</p>
-          <a class="btn off" id="card-btn" href="#tips" aria-disabled="true">Tip by card</a>
-        </div>
-        <a class="close" href="#contact">Close</a>
-      </div>
+      <p>No tools, no van, just labour.<br>Minimum wage (<a id="tip" href="#kofi">plus tips</a>).</p>
     </div>
   </div>
+
+  <section class="tipblock wrap" id="kofi" aria-label="Tips">
+    <a class="kofi" id="kofi-link" href="https://ko-fi.com/robyn6020" target="_blank" rel="noopener">
+      <span class="kofi-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <path fill="currentColor" d="M8 16h24v14a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V16z"/>
+          <path fill="none" stroke="currentColor" stroke-width="3" d="M32 20h4a5 5 0 0 1 0 10h-4"/>
+          <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M16 8c1 2 1 3 0 5M23 6c1 2.2 1 3.4 0 5.6M30 8c1 2 1 3 0 5"/>
+        </svg>
+      </span>
+      <span class="kofi-copy">
+        <b>Buy Robin a coffee</b>
+        <span class="kofi-sub">Tips on Ko-fi, separate from booking.</span>
+        <span class="kofi-out">Opens Ko-fi <svg class="kofi-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12L12 4M7 4h5v5"/></svg></span>
+      </span>
+    </a>
+    <div id="ln-detail" hidden>
+      <p>Or send any amount to this Lightning address:</p>
+      <code id="ln-addr"></code>
+      <button class="copy" id="ln-copy" type="button">Copy address</button>
+      <img class="lnqr" id="ln-qr" alt="QR code for the Lightning address" hidden>
+    </div>
+  </section>
 
   <section class="wrap contact" id="contact">
     <h2>Get in touch</h2>
@@ -389,30 +450,6 @@
 
     function minutesFor() {
       return hours * 60;
-    }
-    // N-hour bookings step by N hours from the earliest free start that day.
-    // A 3-hour day that opens at 8:00 offers 8:00, 11:00, 14:00, not every hour.
-    // If the morning is already gone or booked, the first time Cal.com still
-    // lists becomes the start of the steps. This only filters the list drawn
-    // on this page. The embedded calendar uses Cal.com's own times.
-    function blockStarts(times, stepHours) {
-      var i, parsed, earliest, step, out, diff, ms;
-      if (!times || !times.length || !(stepHours > 0)) return times || [];
-      parsed = [];
-      earliest = null;
-      for (i = 0; i < times.length; i++) {
-        ms = new Date(times[i].start).getTime();
-        if (isNaN(ms)) continue;
-        parsed.push({ item: times[i], ms: ms });
-        if (earliest === null || ms < earliest) earliest = ms;
-      }
-      step = stepHours * 60 * 60 * 1000;
-      out = [];
-      for (i = 0; i < parsed.length; i++) {
-        diff = parsed[i].ms - earliest;
-        if (diff % step === 0) out.push(parsed[i].item);
-      }
-      return out;
     }
     function withDuration(base, mins) {
       return base + (base.indexOf("?") === -1 ? "?" : "&") + "duration=" + mins;
@@ -700,7 +737,9 @@
       shown = 0;
       for (i = 0; i < keys.length; i++) {
         if (keys[i] < today || keys[i] > limit) continue;
-        times = blockStarts(days[keys[i]], hours);
+        // Every start Cal.com returns for this duration. Spacing is Cal.com's,
+        // so a 2-, 3- or 4-hour block can start on any listed hour.
+        times = days[keys[i]];
         if (!times || !times.length) continue;
         box.appendChild(textEl("p", dayHeading(times[0].start))).className = "day";
         row = document.createElement("div");
@@ -902,16 +941,37 @@
       bp.parentNode.replaceChild(link, bp);
     }
   })();
-  // Tip panel. The "plus tips" link opens #tips with plain CSS (:target), so it works without JS.
-  if (TIP_LIGHTNING_ADDRESS) {
-    $("ln-soon").hidden = true;
-    var lb = $("ln-btn"); lb.classList.remove("off"); lb.removeAttribute("aria-disabled");
-    lb.href = "lightning:" + TIP_LIGHTNING_ADDRESS;
+  // Coffee links open Ko-fi in a new tab. "Plus tips" only scrolls to that block.
+  // Lightning stays hidden until TIP_LIGHTNING_ADDRESS is set.
+  (function () {
+    var url = (typeof TIP_CARD_URL === "string") ? TIP_CARD_URL.replace(/^\s+|\s+$/g, "") : "";
+    var ok = url.indexOf("https://") === 0;
+    var links = document.querySelectorAll("a.kofi");
+    var i, link, tip, span, block;
+    for (i = 0; i < links.length; i++) {
+      link = links[i];
+      if (!ok) { link.hidden = true; continue; }
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
+    block = $("kofi");
+    if (block && !ok) block.hidden = true;
+    tip = $("tip");
+    if (tip && !ok) {
+      span = document.createElement("span");
+      span.appendChild(document.createTextNode(tip.textContent));
+      tip.parentNode.replaceChild(span, tip);
+    }
+  })();
+  if (TIP_LIGHTNING_ADDRESS && $("ln-detail") && $("ln-addr") && $("ln-copy")) {
     $("ln-addr").textContent = TIP_LIGHTNING_ADDRESS;
     $("ln-detail").hidden = false;
-    $("ln-qr").onerror = function () { $("ln-qr").hidden = true; };
-    $("ln-qr").src = "assets/tip-lightning-qr.svg";
-    $("ln-qr").hidden = false;
+    if ($("ln-qr")) {
+      $("ln-qr").onerror = function () { $("ln-qr").hidden = true; };
+      $("ln-qr").src = "assets/tip-lightning-qr.svg";
+      $("ln-qr").hidden = false;
+    }
     $("ln-copy").onclick = function () {
       function ok() { $("ln-copy").textContent = "Copied!"; }
       function fail() { $("ln-copy").textContent = "Press and hold the address to copy"; }
@@ -919,11 +979,6 @@
         navigator.clipboard.writeText(TIP_LIGHTNING_ADDRESS).then(ok, fail);
       } else { fail(); }
     };
-  }
-  if (TIP_CARD_URL) {
-    $("card-soon").hidden = true;
-    var cb = $("card-btn"); cb.classList.remove("off"); cb.removeAttribute("aria-disabled");
-    cb.href = TIP_CARD_URL; cb.target = "_blank"; cb.rel = "noopener";
   }
   if (MUGSHOT_PHOTO) {
     $("mugimg").src = MUGSHOT_PHOTO;
