@@ -112,12 +112,19 @@
   footer{padding:1.2rem 0 2rem;color:#aaa;font-size:.85rem;text-align:center}
   /* ---- Book a slot ---- */
   #book{border-bottom:.4rem solid var(--y)}
-  #book .lead{margin-bottom:.9rem}
   #book .choices{display:grid;grid-gap:.6rem;gap:.6rem;margin-bottom:.8rem}
-  #book .choice{display:block;text-align:left;background:#1f1f1f;color:var(--w);border:.2rem solid var(--y);font:700 1.15rem/1.25 B,system-ui,sans-serif;text-decoration:none;padding:.85rem 1rem;cursor:pointer;width:100%;border-radius:0}
-  #book .choice b{display:block;font:900 1.6rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y)}
+  #book .choice{display:block;text-align:left;background:#1f1f1f;color:var(--w);border:.2rem solid var(--y);font:700 1.15rem/1.25 B,system-ui,sans-serif;text-decoration:none;padding:.95rem 1rem .9rem;cursor:pointer;width:100%;border-radius:0}
+  #book .choice b{display:inline;font:900 1.85rem/1.15 BC,Impact,sans-serif;text-transform:none;color:var(--y)}
+  @supports (font-size: clamp(1.55rem, 7.2vw, 2.05rem)) {
+    #book .choice b{font-size:clamp(1.55rem,7.2vw,2.05rem)}
+  }
+  #book .choice .choice-sub{display:inline;font:400 1.05rem/1.2 B,system-ui,sans-serif;margin-left:.28em;color:#c8c8c8;text-transform:none;white-space:nowrap}
+  @supports (font-size: clamp(.95rem, 3.8vw, 1.15rem)) {
+    #book .choice .choice-sub{font-size:clamp(.95rem,3.8vw,1.15rem)}
+  }
   #book .choice[aria-pressed="true"]{background:var(--y);color:var(--k)}
   #book .choice[aria-pressed="true"] b{color:var(--k)}
+  #book .choice[aria-pressed="true"] .choice-sub{color:#333}
   #book .choice:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
   #book .panel{margin-bottom:.8rem}
   #book .hours{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 .55rem}
@@ -281,13 +288,11 @@
 
 <main>
   <section class="wrap" id="book">
-    <h2>Book a slot</h2>
-    <p class="lead">Pick a time and it's booked straight away. Instant booking, 8am to 10pm every day, at least 3 hours' notice, up to a week ahead, within 3 miles of central Bath. For anything else, use the form below or text <span id="book-phone">me</span>.</p>
     <div class="choices" id="book-choices">
-      <a class="choice" id="choice-book" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a slot"><b>Book a slot</b></a>
+      <a class="choice" id="choice-book" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Check availability &amp; book" aria-label="Check availability &amp; book"><b>Check availability</b> <span class="choice-sub">&amp; book</span></a>
     </div>
     <div class="panel" id="book-panel" hidden aria-live="polite"></div>
-    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you tap Book a slot, and its own privacy terms apply. Nothing on this page tracks you. If the calendar does not load, pick a time here instead. That still books through Cal.com.</p>
+    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you tap Check availability, and its own privacy terms apply. Nothing on this page tracks you. If the calendar does not load, pick a time here instead. That still books through Cal.com.</p>
   </section>
 
   <section class="wrap" id="jobs">
@@ -434,6 +439,7 @@
     var panel = $("book-panel");
     var ids = ["choice-book"];
     var hours = 1;
+    var noticeMinutes = 90;
     var current = null;
     var booker = null;
     var pickedStart = "";
@@ -510,6 +516,11 @@
       if (isNaN(d.getTime())) return iso;
       return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) +
         "T" + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds()) + "Z";
+    }
+    function slotTooSoon(iso) {
+      var t = new Date(iso).getTime();
+      if (isNaN(t)) return false;
+      return t < (new Date()).getTime() + noticeMinutes * 60 * 1000;
     }
     function normalPhone(v) {
       var d = String(v || "").replace(/[^\d+]/g, "");
@@ -722,7 +733,7 @@
     }
     function renderSlots(data) {
       var box = $("booker-slots");
-      var days, keys, k, i, j, times, shown, today, limit, row;
+      var days, keys, k, i, j, times, shown, today, limit, row, firstOpen;
       while (box.firstChild) box.removeChild(box.firstChild);
       days = data && data.data ? data.data : null;
       if (!days) {
@@ -739,11 +750,14 @@
         if (keys[i] < today || keys[i] > limit) continue;
         // Every start Cal.com returns for this duration. Spacing is Cal.com's,
         // so a 2-, 3- or 4-hour block can start on any listed hour.
+        // Hide starts sooner than the 90-minute notice.
         times = days[keys[i]];
         if (!times || !times.length) continue;
-        box.appendChild(textEl("p", dayHeading(times[0].start))).className = "day";
         row = document.createElement("div");
+        firstOpen = "";
         for (j = 0; j < times.length; j++) {
+          if (slotTooSoon(times[j].start)) continue;
+          if (!firstOpen) firstOpen = times[j].start;
           (function (iso) {
             var b = document.createElement("button");
             b.type = "button";
@@ -755,6 +769,8 @@
             row.appendChild(b);
           })(times[j].start);
         }
+        if (!firstOpen) continue;
+        box.appendChild(textEl("p", dayHeading(firstOpen))).className = "day";
         box.appendChild(row);
         shown++;
       }
@@ -793,6 +809,9 @@
       if (data && data.error && data.error.message) msg = String(data.error.message);
       else if (data && data.message) msg = String(data.message);
       if (msg.indexOf("past") !== -1) return "That time has passed. Pick another.";
+      if (msg.indexOf("minimum") !== -1 || msg.indexOf("notice") !== -1) {
+        return "That time is too soon. Pick a time at least 90 minutes from now.";
+      }
       if (msg.indexOf("invalid_number") !== -1) return "Check the phone number. Use a full UK number, like 07123 456789.";
       if (msg.indexOf("WhatsApp") !== -1 && msg.indexOf("Invalid option") !== -1) {
         return "WhatsApp is not on the booking calendar yet. Choose phone, text or email, or use the WhatsApp button at the bottom of the page.";
@@ -815,6 +834,11 @@
       var missing = [];
       var responses, payload, go;
       if (!pickedStart) missing.push("a time");
+      if (pickedStart && slotTooSoon(pickedStart)) {
+        err.textContent = "That time is too soon. Pick a time at least 90 minutes from now.";
+        err.hidden = false;
+        return;
+      }
       if (!name) missing.push("your name");
       if (!looksLikeEmail(email)) missing.push("your email");
       if (!address) missing.push("the address");
@@ -932,13 +956,6 @@
           return false;
         };
       })(ids[k]);
-    }
-    if (typeof CONTACT_PHONE !== "undefined" && CONTACT_PHONE) {
-      var bp = $("book-phone");
-      var link = document.createElement("a");
-      link.setAttribute("href", "sms:" + CONTACT_PHONE.replace(/[^\d+]/g, ""));
-      link.appendChild(document.createTextNode(CONTACT_PHONE));
-      bp.parentNode.replaceChild(link, bp);
     }
   })();
   // Coffee links open Ko-fi in a new tab. "Plus tips" only scrolls to that block.
