@@ -112,12 +112,15 @@
   footer{padding:1.2rem 0 2rem;color:#aaa;font-size:.85rem;text-align:center}
   /* ---- Book a slot ---- */
   #book{border-bottom:.4rem solid var(--y)}
-  #book .lead{margin-bottom:.9rem}
   #book .choices{display:grid;grid-gap:.6rem;gap:.6rem;margin-bottom:.8rem}
-  #book .choice{display:block;text-align:left;background:#1f1f1f;color:var(--w);border:.2rem solid var(--y);font:700 1.15rem/1.25 B,system-ui,sans-serif;text-decoration:none;padding:.85rem 1rem;cursor:pointer;width:100%;border-radius:0}
-  #book .choice b{display:block;font:900 1.6rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y)}
+  #book .choice{display:block;text-align:left;background:#1f1f1f;color:var(--w);border:.2rem solid var(--y);font:700 1.15rem/1.25 B,system-ui,sans-serif;text-decoration:none;padding:.95rem 1rem .9rem;cursor:pointer;width:100%;border-radius:0}
+  #book .choice b{display:block;font:900 2rem/1 BC,Impact,sans-serif;text-transform:uppercase;color:var(--y)}
+  @supports (font-size: clamp(1.7rem, 8vw, 2.15rem)) {
+    #book .choice b{font-size:clamp(1.7rem,8vw,2.15rem)}
+  }
+  #book .choice .choice-sub{display:block;font:700 .95rem/1.2 B,system-ui,sans-serif;margin-top:.28rem;color:var(--w);text-transform:none}
   #book .choice[aria-pressed="true"]{background:var(--y);color:var(--k)}
-  #book .choice[aria-pressed="true"] b{color:var(--k)}
+  #book .choice[aria-pressed="true"] b,#book .choice[aria-pressed="true"] .choice-sub{color:var(--k)}
   #book .choice:focus{outline:.2rem solid var(--w);outline-offset:.15rem}
   #book .panel{margin-bottom:.8rem}
   #book .hours{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 .55rem}
@@ -282,12 +285,11 @@
 <main>
   <section class="wrap" id="book">
     <h2>Book a slot</h2>
-    <p class="lead">Pick a time and it's booked straight away. Instant booking, 8am to 10pm every day, at least 3 hours' notice, up to a week ahead, within 3 miles of central Bath. For anything else, use the form below or text <span id="book-phone">me</span>.</p>
     <div class="choices" id="book-choices">
-      <a class="choice" id="choice-book" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Book a slot"><b>Book a slot</b></a>
+      <a class="choice" id="choice-book" href="https://cal.com/oddjob-bath/odd-job" target="_blank" rel="noopener" data-event-id="8143686" data-postcode-field="Postcode--must-be-within-3-miles-of-central-Bath" data-embed="https://cal.com/oddjob-bath/odd-job?embed=true&amp;layout=month_view&amp;ui.autoscroll=false" data-title="Check availability" aria-label="Check availability, book"><b>Check availability</b><span class="choice-sub">book</span></a>
     </div>
     <div class="panel" id="book-panel" hidden aria-live="polite"></div>
-    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you tap Book a slot, and its own privacy terms apply. Nothing on this page tracks you. If the calendar does not load, pick a time here instead. That still books through Cal.com.</p>
+    <p class="small">The booking calendar is run by Cal.com, a third party. It loads only when you tap Check availability, and its own privacy terms apply. Nothing on this page tracks you. If the calendar does not load, pick a time here instead. That still books through Cal.com.</p>
   </section>
 
   <section class="wrap" id="jobs">
@@ -932,13 +934,6 @@
           return false;
         };
       })(ids[k]);
-    }
-    if (typeof CONTACT_PHONE !== "undefined" && CONTACT_PHONE) {
-      var bp = $("book-phone");
-      var link = document.createElement("a");
-      link.setAttribute("href", "sms:" + CONTACT_PHONE.replace(/[^\d+]/g, ""));
-      link.appendChild(document.createTextNode(CONTACT_PHONE));
-      bp.parentNode.replaceChild(link, bp);
     }
   })();
   // Coffee links open Ko-fi in a new tab. "Plus tips" only scrolls to that block.
